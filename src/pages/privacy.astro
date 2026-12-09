@@ -4,10 +4,14 @@
  * Spec: site-spec.md §9.6
  *
  * ⚠️ COPY IS LEGAL TEXT — reproduced VERBATIM from `bin/privacy policy.txt`.
- * Do not edit or paraphrase. Note that §7 makes specific security assertions
- * (TLS 1.3, encryption at rest, regular audits, bcrypt) — these are founder
+ * Do not edit or paraphrase. Note that §8 makes specific security assertions
+ * (TLS 1.3, regular audits, role-based access) — these are founder
  * statements about the API, not claims this role verified. Logged in
  * memory-bank §3.11.
+ *
+ * 2026-12-08: the "encryption at rest for OAuth tokens" and "bcrypt password
+ * hashing" lines were removed from Data Security because they were untrue
+ * (register SEC-17, SEC-7). Add them back only after those are fixed.
  */
 import LegalLayout from '@/layouts/LegalLayout.astro';
 
@@ -15,16 +19,17 @@ const toc = [
   { id: 'controller', label: 'Data Controller', number: '01' },
   { id: 'data-we-collect', label: 'Data We Collect', number: '02' },
   { id: 'how-we-use-data', label: 'How We Use Your Data', number: '03' },
-  { id: 'legal-basis', label: 'Legal Basis for Processing', number: '04' },
-  { id: 'data-sharing', label: 'Data Sharing', number: '05' },
-  { id: 'data-retention', label: 'Data Retention', number: '06' },
-  { id: 'data-security', label: 'Data Security', number: '07' },
-  { id: 'your-rights', label: 'Your Rights (GDPR)', number: '08' },
-  { id: 'international-transfers', label: 'International Data Transfers', number: '09' },
-  { id: 'cookies', label: 'Cookies', number: '10' },
-  { id: 'childrens-privacy', label: "Children's Privacy", number: '11' },
-  { id: 'policy-changes', label: 'Changes to This Policy', number: '12' },
-  { id: 'contact', label: 'Contact and Complaints', number: '13' },
+  { id: 'google-user-data', label: 'Google User Data', number: '04' },
+  { id: 'legal-basis', label: 'Legal Basis for Processing', number: '05' },
+  { id: 'data-sharing', label: 'Data Sharing', number: '06' },
+  { id: 'data-retention', label: 'Data Retention', number: '07' },
+  { id: 'data-security', label: 'Data Security', number: '08' },
+  { id: 'your-rights', label: 'Your Rights (GDPR)', number: '09' },
+  { id: 'international-transfers', label: 'International Data Transfers', number: '10' },
+  { id: 'cookies', label: 'Cookies', number: '11' },
+  { id: 'childrens-privacy', label: "Children's Privacy", number: '12' },
+  { id: 'policy-changes', label: 'Changes to This Policy', number: '13' },
+  { id: 'contact', label: 'Contact and Complaints', number: '14' },
 ];
 ---
 
@@ -33,8 +38,8 @@ const toc = [
   description="How SYNCLEAD LTD collects, uses, stores and protects your personal data, your GDPR rights, and how to contact our data protection team."
   heading="Privacy Policy"
   standfirst="How we collect, use, and protect your personal data."
-  lastUpdated="28 March 2026"
-  lastUpdatedISO="2026-03-28"
+  lastUpdated="9 December 2026"
+  lastUpdatedISO="2026-12-09"
   current="/privacy"
   toc={toc}
 >
@@ -75,12 +80,12 @@ const toc = [
       We do not store your Google or Microsoft passwords.
     </li>
     <li>
-      <strong>Email Metadata:</strong> Subject lines, recipients, timestamps, open/click events, and reply status
-      for emails sent or received through SyncLead.
+      <strong>Email Data:</strong> Subject lines, message bodies, senders and recipients, timestamps, attachment
+      names, open/click events, and reply status for emails sent or received through SyncLead.
     </li>
     <li>
-      <strong>Calendar Data:</strong> Meeting schedules, event details, and availability information from
-      connected calendars.
+      <strong>Calendar Data:</strong> Meeting schedules and availability information from connected calendars.
+      For Google Calendar, section 4 gives the details.
     </li>
   </ul>
 
@@ -125,7 +130,76 @@ const toc = [
     </li>
   </ul>
 
-  <h2 id="legal-basis">4. Legal Basis for Processing (GDPR)</h2>
+  <h2 id="google-user-data">4. Google User Data</h2>
+  <p>
+    This section explains how SyncLead accesses, uses, stores and shares information it receives from Google
+    when you sign in with Google or connect Google Calendar, Google Meet or Gmail to SyncLead.
+  </p>
+
+  <h3>4.1 What We Access and Why</h3>
+  <ul>
+    <li>
+      <strong>Google sign-in:</strong> your name, email address and Google account ID, to create your SyncLead
+      account and sign you in.
+    </li>
+    <li>
+      <strong>Google Calendar:</strong> for your primary calendar, the ID, start and end time, status and
+      busy/free setting of your events, and your own reply to each invitation. We use these only so your booking
+      page doesn't offer times when you are busy; we don't read event titles, descriptions or other guests for
+      this. When someone books a meeting with you, SyncLead creates the meeting on your primary calendar, adds
+      later guests to group meetings, and deletes the meeting when the booking is cancelled or moved.
+    </li>
+    <li>
+      <strong>Google Meet:</strong> for event types that use Google Meet, SyncLead creates a Meet meeting for each
+      booking and adds its link to the invitation.
+    </li>
+    <li>
+      <strong>Gmail:</strong> if you connect a Gmail mailbox for campaigns, SyncLead sends your campaign emails and
+      the replies you write from it, and reads each new message sent from or received in that mailbox to show
+      your conversations in your SyncLead inbox and match replies to your campaigns.
+    </li>
+  </ul>
+
+  <h3>4.2 How We Store It</h3>
+  <p>
+    We store the tokens Google gives us for each connection, the IDs and links of the calendar events and Google
+    Meet meetings we create for your bookings, and the emails shown in your SyncLead inbox. We don't store your
+    other calendar events, and we never receive your Google password.
+  </p>
+
+  <h3>4.3 How We Use and Share It</h3>
+  <ul>
+    <li>We use Google user data only to provide the features described above.</li>
+    <li>
+      We don't sell it, use it for advertising, or use it to develop or train artificial intelligence or machine
+      learning models.
+    </li>
+    <li>
+      We share it only as needed to provide these features, to comply with the law, or as part of a merger or
+      acquisition with your prior consent.
+    </li>
+    <li>
+      SyncLead staff don't read your Google user data unless you ask us to (for example, for support), it's
+      needed for security, or the law requires it.
+    </li>
+  </ul>
+  <p>
+    SyncLead's use and transfer to any other app of information received from Google APIs will adhere to the
+    <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>,
+    including the Limited Use requirements.
+  </p>
+
+  <h3>4.4 Removing Access</h3>
+  <p>
+    You can disconnect Google Calendar or Google Meet on SyncLead's Integrations page, or remove a Gmail mailbox
+    on the Accounts page; SyncLead then stops using it. You can also remove SyncLead's access at any time in your
+    Google Account at
+    <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer">myaccount.google.com/connections</a>.
+    Section 7 explains when we delete your data, and you can ask us to delete it sooner at
+    <a href="mailto:privacy@synclead.io">privacy@synclead.io</a>.
+  </p>
+
+  <h2 id="legal-basis">5. Legal Basis for Processing (GDPR)</h2>
   <p>Where GDPR applies, we process personal data under the following legal bases:</p>
   <ul>
     <li>
@@ -145,7 +219,7 @@ const toc = [
     </li>
   </ul>
 
-  <h2 id="data-sharing">5. Data Sharing</h2>
+  <h2 id="data-sharing">6. Data Sharing</h2>
   <p>We do not sell your personal data. We may share data with the following categories of third parties:</p>
   <ul>
     <li><strong>Payment Processor:</strong> Stripe, Inc. — for processing subscription payments securely.</li>
@@ -161,7 +235,7 @@ const toc = [
     <li><strong>Legal Requirements:</strong> When required by law, regulation, or valid legal process.</li>
   </ul>
 
-  <h2 id="data-retention">6. Data Retention</h2>
+  <h2 id="data-retention">7. Data Retention</h2>
   <p>
     We retain your personal data for as long as your account is active or as needed to provide you with the
     Platform's services. When you cancel your subscription:
@@ -180,17 +254,15 @@ const toc = [
     </li>
   </ul>
 
-  <h2 id="data-security">7. Data Security</h2>
-  <p>We implement industry-standard security measures to protect your data, including:</p>
+  <h2 id="data-security">8. Data Security</h2>
+  <p>We implement security measures to protect your data, including:</p>
   <ul>
     <li>Encryption in transit using TLS 1.3</li>
-    <li>Encryption at rest for sensitive data, including OAuth tokens</li>
     <li>Regular security audits and vulnerability assessments</li>
     <li>Access controls and role-based permissions for internal systems</li>
-    <li>Secure password hashing using bcrypt or equivalent algorithms</li>
   </ul>
 
-  <h2 id="your-rights">8. Your Rights</h2>
+  <h2 id="your-rights">9. Your Rights</h2>
   <p>Under GDPR and applicable data protection laws, you have the following rights:</p>
   <ul>
     <li><strong>Right of Access:</strong> Request a copy of the personal data we hold about you.</li>
@@ -215,7 +287,7 @@ const toc = [
     <a href="mailto:privacy@synclead.io">privacy@synclead.io</a>. We will respond within 30 days.
   </p>
 
-  <h2 id="international-transfers">9. International Data Transfers</h2>
+  <h2 id="international-transfers">10. International Data Transfers</h2>
   <p>
     Your data may be transferred to and processed in countries outside the United Kingdom and the European
     Economic Area. Where such transfers occur, we ensure appropriate safeguards are in place, such as Standard
@@ -223,26 +295,26 @@ const toc = [
     (IDTA).
   </p>
 
-  <h2 id="cookies">10. Cookies</h2>
+  <h2 id="cookies">11. Cookies</h2>
   <p>
     SyncLead uses essential cookies necessary for the operation of the Platform (session management,
     authentication). We may also use analytics cookies to understand usage patterns. You can manage cookie
     preferences through your browser settings.
   </p>
 
-  <h2 id="childrens-privacy">11. Children's Privacy</h2>
+  <h2 id="childrens-privacy">12. Children's Privacy</h2>
   <p>
     SyncLead is a B2B platform and is not intended for use by individuals under the age of 18. We do not knowingly
     collect personal data from children.
   </p>
 
-  <h2 id="policy-changes">12. Changes to This Policy</h2>
+  <h2 id="policy-changes">13. Changes to This Policy</h2>
   <p>
     We may update this Privacy Policy from time to time. We will notify you of material changes by email or
     through the Platform at least 30 days before the changes take effect.
   </p>
 
-  <h2 id="contact">13. Contact and Complaints</h2>
+  <h2 id="contact">14. Contact and Complaints</h2>
   <p>For data protection enquiries, GDPR compliance questions, or data deletion requests, contact:</p>
   <ul>
     <li>Email: <a href="mailto:privacy@synclead.io">privacy@synclead.io</a></li>
