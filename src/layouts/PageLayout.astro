@@ -17,6 +17,7 @@ const { title, description, noindex } = Astro.props;
 ---
 
 <BaseLayout title={title} description={description} noindex={noindex}>
+  <slot name="head" slot="head" />
   <Navbar />
   <main id="main">
     <slot />
