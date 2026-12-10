@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "synclead-site",
+  "compatibility_date": "2025-09-01",
+  // TEMPORARY: serves the OpenAI verification file at its exact .html URL.
+  // Revert by removing `main` and `run_worker_first` (and deleting worker/).
+  "main": "worker/index.js",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": [
+      "/openai-business-profile-7b37471b4a9acb589cb6995448d6d2c41e539ea55a08c786275e0616f621a4ec.html"
+    ]
+  }
+}
