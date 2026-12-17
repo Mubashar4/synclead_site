@@ -38,8 +38,8 @@ const toc = [
   description="How SYNCLEAD LTD collects, uses, stores and protects your personal data, your GDPR rights, and how to contact our data protection team."
   heading="Privacy Policy"
   standfirst="How we collect, use, and protect your personal data."
-  lastUpdated="9 December 2026"
-  lastUpdatedISO="2026-12-09"
+  lastUpdated="17 December 2026"
+  lastUpdatedISO="2026-12-17"
   current="/privacy"
   toc={toc}
 >
@@ -156,7 +156,11 @@ const toc = [
     <li>
       <strong>Gmail:</strong> if you connect a Gmail mailbox for campaigns, SyncLead sends your campaign emails and
       the replies you write from it, and reads each new message sent from or received in that mailbox to show
-      your conversations in your SyncLead inbox and match replies to your campaigns.
+      your conversations in your SyncLead inbox and match replies to your campaigns. To classify incoming campaign
+      replies by intent (such as Interested or Not interested), SyncLead may send a limited text excerpt of incoming
+      campaign replies to compliant, zero-data-retention third-party AI inference providers strictly for that
+      classification. If you explicitly generate a personal API or MCP token, SyncLead only serves your inbox
+      thread data to the external client you connect at your direct request.
     </li>
   </ul>
 
@@ -171,8 +175,8 @@ const toc = [
   <ul>
     <li>We use Google user data only to provide the features described above.</li>
     <li>
-      We don't sell it, use it for advertising, or use it to develop or train artificial intelligence or machine
-      learning models.
+      We don't sell it, use it for advertising, or use it to develop, improve, or train generalized artificial
+      intelligence (AI) or machine learning (ML) models.
     </li>
     <li>
       We share it only as needed to provide these features, to comply with the law, or as part of a merger or
@@ -187,6 +191,18 @@ const toc = [
     SyncLead's use and transfer to any other app of information received from Google APIs will adhere to the
     <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>,
     including the Limited Use requirements.
+  </p>
+  <p>
+    <strong>Google Workspace APIs and AI/ML Models:</strong> SyncLead explicitly affirms that Google Workspace APIs
+    are not used to develop, improve, or train generalized artificial intelligence (AI) and/or machine learning (ML)
+    models. We do not use, transfer, or sell any Google user data—whether raw, aggregated, or derived—to create,
+    train, or improve foundational or generalized AI and/or ML models, nor do we transfer Google Workspace user data
+    to any third-party AI or ML service that uses such data for model training. Where user-facing features (such as
+    automated campaign reply intent classification) process Gmail reply text via third-party AI inference APIs, that
+    data is processed exclusively through commercial providers bound by Zero Data Retention and no-training
+    commitments, solely to deliver the requested feature. Google Calendar data is never sent to any AI or ML model.
+    Where users voluntarily create personal API or MCP tokens to connect their own external clients or AI
+    assistants, any transfer of workspace data occurs strictly at the user's initiation and direction.
   </p>
 
   <h3>4.4 Removing Access</h3>
@@ -224,6 +240,10 @@ const toc = [
   <ul>
     <li><strong>Payment Processor:</strong> Stripe, Inc. — for processing subscription payments securely.</li>
     <li><strong>Cloud Infrastructure:</strong> Hosting providers for data storage and processing.</li>
+    <li>
+      <strong>AI Inference Providers:</strong> Commercial AI inference providers operating under Zero Data Retention
+      and no-training terms — solely to classify incoming campaign reply intent.
+    </li>
     <li>
       <strong>CRM Platforms:</strong> HubSpot, Salesforce, and Clay — only when you actively configure and enable
       these integrations.

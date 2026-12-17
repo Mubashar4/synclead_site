@@ -1,7 +1,7 @@
 Privacy Policy
 How we collect, use, and protect your personal data.
 
-Last updated: 9 December 2026
+Last updated: 17 December 2026
 
 1. Data Controller
 The data controller responsible for your personal data is:
@@ -50,15 +50,16 @@ This section explains how SyncLead accesses, uses, stores and shares information
 Google sign-in: your name, email address and Google account ID, to create your SyncLead account and sign you in.
 Google Calendar: for your primary calendar, the ID, start and end time, status and busy/free setting of your events, and your own reply to each invitation. We use these only so your booking page doesn't offer times when you are busy; we don't read event titles, descriptions or other guests for this. When someone books a meeting with you, SyncLead creates the meeting on your primary calendar, adds later guests to group meetings, and deletes the meeting when the booking is cancelled or moved.
 Google Meet: for event types that use Google Meet, SyncLead creates a Meet meeting for each booking and adds its link to the invitation.
-Gmail: if you connect a Gmail mailbox for campaigns, SyncLead sends your campaign emails and the replies you write from it, and reads each new message sent from or received in that mailbox to show your conversations in your SyncLead inbox and match replies to your campaigns.
+Gmail: if you connect a Gmail mailbox for campaigns, SyncLead sends your campaign emails and the replies you write from it, and reads each new message sent from or received in that mailbox to show your conversations in your SyncLead inbox and match replies to your campaigns. To classify incoming campaign replies by intent (such as Interested or Not interested), SyncLead may send a limited text excerpt of incoming campaign replies to compliant, zero-data-retention third-party AI inference providers strictly for that classification. If you explicitly generate a personal API or MCP token, SyncLead only serves your inbox thread data to the external client you connect at your direct request.
 4.2 How We Store It
 We store the tokens Google gives us for each connection, the IDs and links of the calendar events and Google Meet meetings we create for your bookings, and the emails shown in your SyncLead inbox. We don't store your other calendar events, and we never receive your Google password.
 4.3 How We Use and Share It
 We use Google user data only to provide the features described above.
-We don't sell it, use it for advertising, or use it to develop or train artificial intelligence or machine learning models.
+We don't sell it, use it for advertising, or use it to develop, improve, or train generalized artificial intelligence (AI) or machine learning (ML) models.
 We share it only as needed to provide these features, to comply with the law, or as part of a merger or acquisition with your prior consent.
 SyncLead staff don't read your Google user data unless you ask us to (for example, for support), it's needed for security, or the law requires it.
 SyncLead's use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.
+Google Workspace APIs and AI/ML Models: SyncLead explicitly affirms that Google Workspace APIs are not used to develop, improve, or train generalized artificial intelligence (AI) and/or machine learning (ML) models. We do not use, transfer, or sell any Google user data—whether raw, aggregated, or derived—to create, train, or improve foundational or generalized AI and/or ML models, nor do we transfer Google Workspace user data to any third-party AI or ML service that uses such data for model training. Where user-facing features (such as automated campaign reply intent classification) process Gmail reply text via third-party AI inference APIs, that data is processed exclusively through commercial providers bound by Zero Data Retention and no-training commitments, solely to deliver the requested feature. Google Calendar data is never sent to any AI or ML model. Where users voluntarily create personal API or MCP tokens to connect their own external clients or AI assistants, any transfer of workspace data occurs strictly at the user's initiation and direction.
 4.4 Removing Access
 You can disconnect Google Calendar or Google Meet on SyncLead's Integrations page, or remove a Gmail mailbox on the Accounts page; SyncLead then stops using it. You can also remove SyncLead's access at any time in your Google Account at myaccount.google.com/connections. Section 7 explains when we delete your data, and you can ask us to delete it sooner at privacy@synclead.io.
 
@@ -74,6 +75,7 @@ We do not sell your personal data. We may share data with the following categori
 
 Payment Processor: Stripe, Inc. — for processing subscription payments securely.
 Cloud Infrastructure: Hosting providers for data storage and processing.
+AI Inference Providers: Commercial AI inference providers operating under Zero Data Retention and no-training terms — solely to classify incoming campaign reply intent.
 CRM Platforms: HubSpot, Salesforce, and Clay — only when you actively configure and enable these integrations.
 Email Providers: Google and Microsoft — through their APIs when you connect your accounts.
 Analytics: Aggregated, anonymised usage data for service improvement.
