@@ -1,0 +1,216 @@
+---
+import GuideLayout from '@/layouts/GuideLayout.astro';
+import ComparisonTable from '@/components/seo/ComparisonTable.astro';
+import FaqAccordion from '@/components/seo/FaqAccordion.astro';
+import LoopDiagram from '@/components/seo/LoopDiagram.astro';
+import ProductVisual from '@/components/seo/ProductVisual.astro';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Solutions', href: '/cold-email-to-meeting-automation/' },
+  { label: 'Cold Email Software for Agencies', href: '/cold-email-software-for-agencies/' },
+];
+
+const toc = [
+  { id: 'why-different', label: 'Why agencies differ' },
+  { id: 'workspaces', label: 'Client workspaces' },
+  { id: 'delegation', label: 'Delegation & team roles' },
+  { id: 'white-label', label: 'White-label & reporting' },
+  { id: 'multi-client', label: 'Multi-client campaigns' },
+  { id: 'deliverability', label: 'Per-client deliverability' },
+  { id: 'booking', label: 'Client calendar booking' },
+  { id: 'mcp', label: 'MCP & AI operations' },
+  { id: 'checklist', label: 'Agency checklist' },
+  { id: 'compare', label: 'How SyncLead compares' },
+  { id: 'faq', label: 'FAQ' },
+];
+
+const agencyRows = [
+  ['Client isolation', 'Separate data, domains, mailboxes per client', '5 isolated workspaces on Enterprise (+$39/add’l); multi-tenant portals in dev'],
+  ['Access control', 'Roles for staff, contractors, client viewers', 'Unlimited seats, Admin/Manager/Member roles, campaign delegation (Scale+)'],
+  ['White-label', 'Branded client views and reporting', 'White-label senders live; client-facing white-label portals in development'],
+  ['Deliverability', 'DNS, bounces, blocklists, warmup per client', 'DNS drift, bounce quarantine, blocklist live; warmup suite planned'],
+  ['Campaign operations', 'Sequences, variants, schedules, limits', 'Multi-step builder with A/B testing, spintax, and stop-on-reply'],
+  ['Inbox management', 'Unified inbox, statuses, assignment', 'Unified inbox with AI intent scoring v2.4 (auto-replies rolling out)'],
+  ['Meeting booking', 'Client calendars, round-robin, reminders', 'Prefilled booking, pooled routing, reschedule/cancel handling'],
+  ['No-show recovery', 'Automatic rebooking after missed meetings', 'Detection plus autonomous recovery sequences'],
+  ['Reporting', 'Meetings booked and held, not just sends', 'Full-funnel analytics, activity logs (30/90/180 days), lead timelines'],
+  ['Integrations', 'CRM sync, webhooks, API', 'HubSpot bi-directional sync, Stripe, webhooks, REST API'],
+  ['AI operations', 'Assistant access with guardrails', 'Scoped MCP server with confirm-on-write (in development)'],
+  ['Data portability', 'Export without lock-in', '1-click JSON and CSV export of contacts and data'],
+];
+
+const faqs = [
+  {
+    q: 'What makes cold email software suitable for agencies?',
+    a: 'Client workspaces, access delegation, white-label reporting, per-client deliverability management, multi-client inbox operations, and meeting booking into client calendars. Single-brand tools force agencies into risky workarounds when several clients share one account.',
+  },
+  {
+    q: 'Can each client have separate domains and mailboxes?',
+    a: 'Yes. Enterprise includes 5 isolated client workspaces (+$39/mo per additional) so each client holds its own secondary sending domains, Google Workspace or Microsoft 365 mailboxes, DNS verification, blocklists, and sending caps.',
+  },
+  {
+    q: 'How do clients see results without seeing other accounts?',
+    a: 'Role-based access and campaign/event delegation (Scale+) isolate operator visibility today. Dedicated white-label client-facing login portals and branded views are actively in development on our engineering roadmap.',
+  },
+  {
+    q: 'How are meetings booked for client teams?',
+    a: 'Positive replies receive prefilled booking pages tied to client event types. Round-robin routing, working hours, busy-time blocking, reminders, reschedule and cancel handling, and no-show recovery all run inside SyncLead, with outcomes synced to HubSpot.',
+  },
+  {
+    q: 'Can AI assistants help operate agency accounts?',
+    a: 'The SyncLead MCP server is currently in development. Once live, it will allow assistants such as Claude or ChatGPT to read campaign, inbox, and calendar data and run approved actions using scoped tokens with preview-and-confirm guardrails on writes.',
+  },
+  {
+    q: 'Is client data exportable?',
+    a: 'Yes. Contacts, reply threads, and campaign data export in JSON and CSV, so agencies and clients retain portability without vendor lock-in.',
+  },
+];
+
+const relatedPages = [
+  {
+    href: '/alternatives/smartlead/',
+    tag: 'Compare',
+    label: 'Smartlead Alternatives',
+    desc: 'Side-by-side look at agency infrastructure vs native meeting booking.',
+  },
+  {
+    href: '/alternatives/instantly/',
+    tag: 'Compare',
+    label: 'Instantly Alternatives',
+    desc: 'Comparing sending scale vs client reply-to-meeting loops.',
+  },
+  {
+    href: '/cold-email-to-meeting-automation/',
+    tag: 'Pillar Guide',
+    label: 'Cold Email to Meeting Automation',
+    desc: 'The full state-aware loop agencies sell as pipeline.',
+  },
+  {
+    href: '/email-deliverability-monitoring/',
+    tag: 'Deliverability',
+    label: 'Email Deliverability Monitoring',
+    desc: 'Protecting secondary sending domains per client.',
+  },
+  {
+    href: '/automated-meeting-booking/',
+    tag: 'Scheduling',
+    label: 'Automated Meeting Booking',
+    desc: 'Round-robin routing and no-show recovery for client teams.',
+  },
+  {
+    href: '/sales-engagement-platform/',
+    tag: 'Platform',
+    label: 'Sales Engagement Platform',
+    desc: 'Email-first execution built for lean revenue teams.',
+  },
+];
+---
+
+<GuideLayout
+  title="Cold Email Software for Agencies | SyncLead"
+  description="Run cold email for every client in isolated workspaces with access delegation, per-client deliverability, AI inbox, automated booking, and recovery."
+  slug="/cold-email-software-for-agencies/"
+  eyebrow="Agencies · Multi-Client Architecture"
+  h1="Cold Email Software for"
+  h1Accent="Agencies"
+  lead="Cold email software for agencies must do more than send campaigns for one brand. It must isolate client assets, delegate access safely, protect deliverability per client, unify replies, book meetings into client calendars, and prove results clients renew on — held meetings, not raw send counts."
+  badgeTone="violet"
+  statusNote="Campaign delegation, roles, unlimited seats, and Enterprise isolated workspaces (5 included) are live. Full white-label client portals, MCP server, and seed-list warmup are tracked on our Engineering Roadmap."
+  breadcrumbs={breadcrumbs}
+  toc={toc}
+  relatedPages={relatedPages}
+  softwareDescription="Cold email software built for agencies: workspace isolation, campaign-level delegation, deliverability monitoring, AI intent scoring, automated booking, and no-show recovery."
+  includeOffers={true}
+>
+  <LoopDiagram
+    variant="agency-workspaces"
+    caption="One agency control layer, isolated client workspaces underneath. White-label multi-tenant portals are in active development."
+    ariaLabel="Agency workspace hierarchy diagram separating Client A, Client B, and Client C"
+  />
+
+  <h2 id="why-different">Why agencies need different cold email software</h2>
+  <p>
+    A single-company outbound tool assumes one brand, one domain set, one sales team, and one calendar. Mixing multiple clients in one account risks sending from the wrong mailbox, replying in the wrong voice, booking onto the wrong calendar, or letting one client's deliverability incident contaminate another's reputation.
+  </p>
+  <p>
+    SyncLead pairs multi-client structure with the native meeting layer agencies usually bolt on separately: replies are scored by AI intent, positive leads receive prefilled booking pages, meetings route to client hosts by round-robin, reminders protect attendance, and no-show recovery rebooks missed calls. See the full model in <a href="/cold-email-to-meeting-automation/">cold email to meeting automation</a>.
+  </p>
+
+  <h2 id="workspaces">Client workspaces: isolation without operational drag</h2>
+  <p>
+    Enterprise plans include 5 isolated agency workspaces (+$39/mo per additional) with unified master billing and centralized credit distribution, keeping each client's contacts, lists, blocklists, mailboxes, sending domains, campaigns, inbox, event types, and analytics strictly separated. A bounce spike or blocklist event in one workspace never contaminates another. JSON and CSV export keeps data portable with zero lock-in.
+  </p>
+
+  <h2 id="delegation">Access delegation and team roles</h2>
+  <p>
+    SyncLead includes <strong>unlimited team seats</strong> on every plan with role-based permissions (Admin, Manager, Member), plus campaign-level and event-level access delegation on Scale and Enterprise. Strategists, copywriters, deliverability operators, and inbox managers see only the campaigns and booking types relevant to their role. Activity logs retain 30 days on Pro, 90 days on Scale, and 180 days on Enterprise so every change stays auditable.
+  </p>
+
+  <h2 id="white-label">White-label and client-facing reporting</h2>
+  <p>
+    White-label outbound senders (zero SyncLead badges or footers on outgoing emails) are included on every plan today. Full white-label client login portals and scheduled Slack client reporting are currently <span class="inline-status">In Dev</span> on our <a href="/roadmap/">engineering roadmap</a>. Reporting tracks the full commercial funnel — sent, opened, replied, positive intent, meetings booked, attended, cancelled, rescheduled, and recovered after no-show — plus step/variant performance and activity timelines.
+  </p>
+
+  <h2 id="multi-client">Multi-client campaigns and inbox operations</h2>
+  <p>
+    The campaign builder supports multi-step sequences, A/B variants, spintax, personalization variables, timezone sending windows, daily limits, randomized gaps, prioritize contacted leads, auto-reply pause thresholds, open/click/reply tracking, and unsubscribe handling.
+  </p>
+
+  <ProductVisual
+    src="/images/pages/campaigns-dashboard.webp"
+    alt="SyncLead campaigns dashboard showing sent, opens, replies and opportunities per campaign"
+    caption="Every campaign reports replies and opportunities, not just sends."
+    width={1600}
+    height={831}
+    label="app.synclead.io/campaigns"
+  />
+
+  <p>
+    Every reply feeds the unified inbox with standardized statuses (Lead, Interested, Not Interested, Meeting Booked, Opportunity, Out of Office, Wrong Person, Do Not Contact, and Closed), notes, and assignment. AI intent scoring v2.4 prioritizes buying conversations immediately; autonomous booking-link drops in AI auto-replies are currently <span class="inline-status">Rolling Out</span> in staging. Booking mechanics are covered in <a href="/automated-meeting-booking/">automated meeting booking</a>.
+  </p>
+
+  <h2 id="deliverability">Deliverability management per client</h2>
+  <p>
+    Each client sends from secondary domains connected through Google Workspace or Microsoft 365 OAuth (no passwords stored). SyncLead verifies SPF, DKIM, DMARC, and MX records continuously with drift alerts, enforces daily caps and multi-IP rotation (with subnet isolation on Scale+), classifies and quarantines bounces, and applies workspace blocklists. Our seed-list placement testing and automated warmup suite is <span class="inline-status">Planned</span> on the roadmap. Details live under <a href="/email-deliverability-monitoring/">email deliverability monitoring</a>.
+  </p>
+
+  <LoopDiagram
+    variant="deliverability-pillars"
+    caption="Deliverability signals monitored continuously per sending mailbox and domain."
+    ariaLabel="Four-quadrant deliverability monitoring diagram"
+  />
+
+  <h2 id="booking">Booking meetings into client calendars</h2>
+  <p>
+    Event types support one-on-one and round-robin team booking with pooled availability, working hours, date overrides, minimum notice, slot intervals, daily limits, booking windows, custom questions, and timezone detection across Google Calendar, Outlook/Office 365 Calendar, Google Meet, Microsoft Teams, and Zoom. When a prospect books, the sequence stops; cancellations route to rebooking; no-shows trigger autonomous recovery. Outcomes sync bi-directionally to HubSpot.
+  </p>
+
+  <h2 id="mcp">MCP and AI assistant operations for agencies</h2>
+  <p>
+    The <strong>SyncLead MCP (Model Context Protocol) Server</strong> is currently <span class="inline-status">In Dev</span> on our <a href="/roadmap/">roadmap</a>. Once enabled, it will let AI assistants such as Claude, Cursor, and ChatGPT inspect campaign health, review intent streams, and perform approved actions through scoped tokens with preview-and-confirm guardrails on writes — keeping client workspaces strictly isolated.
+  </p>
+
+  <ProductVisual
+    src="/images/pages/integrations-overview.webp"
+    alt="SyncLead integrations page with calendar, CRM and meeting tools connected"
+    caption="Calendar, CRM, payment, and meeting tools connect into the same workflow (MCP server in active development)."
+    width={1600}
+    height={839}
+    label="app.synclead.io/integrations"
+  />
+
+  <h2 id="checklist">Agency evaluation checklist</h2>
+  <ComparisonTable
+    mode="matrix"
+    columns={['Requirement', 'What to verify', 'SyncLead approach']}
+    rows={agencyRows}
+  />
+
+  <h2 id="compare">How SyncLead compares for agency use</h2>
+  <p>
+    Sending-first platforms such as Instantly and Smartlead excel at live warmup pools and mailbox scale, and Smartlead offers mature white-label workspaces today. Their gap for agencies selling meetings is the native reply-to-meeting loop: booking usually hands off to an external calendar link, leaving state, reminders, and no-show recovery outside the campaign. Scheduling-first tools like Calendly polish booking pages but lack outbound infrastructure and sequences entirely. Compare them directly: <a href="/alternatives/instantly/">Instantly alternative</a>, <a href="/alternatives/smartlead/">Smartlead alternative</a>, and <a href="/alternatives/calendly/">Calendly alternative</a>. For the broader category, see <a href="/sales-engagement-platform/">sales engagement platform</a>.
+  </p>
+
+  <FaqAccordion faqs={faqs} />
+</GuideLayout>

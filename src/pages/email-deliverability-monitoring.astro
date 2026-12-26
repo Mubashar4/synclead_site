@@ -1,0 +1,241 @@
+---
+import GuideLayout from '@/layouts/GuideLayout.astro';
+import ComparisonTable from '@/components/seo/ComparisonTable.astro';
+import FaqAccordion from '@/components/seo/FaqAccordion.astro';
+import LoopDiagram from '@/components/seo/LoopDiagram.astro';
+import ProductVisual from '@/components/seo/ProductVisual.astro';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Solutions', href: '/cold-email-to-meeting-automation/' },
+  { label: 'Email Deliverability Monitoring', href: '/email-deliverability-monitoring/' },
+];
+
+const toc = [
+  { id: 'what-is', label: 'What monitoring covers' },
+  { id: 'auth-records', label: 'SPF, DKIM, DMARC & MX' },
+  { id: 'warmup', label: 'Warmup & ramp discipline' },
+  { id: 'mailbox-health', label: 'Mailbox health & rotation' },
+  { id: 'bounces', label: 'Bounces & quarantine' },
+  { id: 'blocklists', label: 'Blocklist monitoring' },
+  { id: 'placement', label: 'Inbox placement trends' },
+  { id: 'checklist', label: 'Monitoring checklist' },
+  { id: 'how-synclead', label: 'Continuous monitoring' },
+  { id: 'limitations', label: 'Honest expectations' },
+  { id: 'faq', label: 'FAQ' },
+];
+
+const checklistRows = [
+  ['SPF', 'Record exists and includes every sending service', 'Authentication passes consistently', 'Failures after adding a new tool'],
+  ['DKIM', 'Signing enabled, key published, alignment correct', 'Signatures verify on every message', 'Unsigned mail or key mismatch'],
+  ['DMARC', 'Policy published, reports reviewed', 'Reports show aligned sources', 'Unknown sources spoofing domain'],
+  ['MX', 'Records point to correct mail servers', 'Replies and bounces arrive reliably', 'Missing replies or bounce loops'],
+  ['DNS drift', 'Records unchanged since verification', 'No drift alerts', 'Edits during unrelated site work'],
+  ['Warmup', 'Ramp progress, reply rate, health score', 'Steady ramp before full volume', 'Full volume on a new mailbox'],
+  ['Mailbox health', 'Volume vs. daily cap, spam-risk signals', 'Sending inside safe envelope', 'Caps exceeded, health declining'],
+  ['Sender rotation', 'Load spread across mailboxes and pools', 'No single mailbox overloaded', 'One mailbox carrying all sends'],
+  ['Bounces', 'Hard and soft bounce rates, classification', 'Low, stable, auto-quarantined', 'Spikes after new list import'],
+  ['Blocklists', 'Domain and IP listing status', 'Clean across monitored lists', 'Any new listing'],
+  ['Placement', 'Inbox vs. spam by provider', 'Stable inbox placement', 'Delivery steady, placement falling'],
+  ['Suppression', 'Unsubscribes & blocklists applied globally', 'Opt-outs never mailed again', 'Complaints from opt-outs'],
+  ['Engagement', 'Reply and positive-intent rates', 'Steady replies vs. volume', 'Sudden drop with unchanged copy'],
+];
+
+const faqs = [
+  {
+    q: 'What is email deliverability monitoring?',
+    a: 'It is the continuous tracking of authentication, mailbox health, warmup, bounces, blocklists, and inbox placement, so sending problems are detected and fixed before they damage campaigns or domains.',
+  },
+  {
+    q: 'Which DNS records affect deliverability most?',
+    a: 'SPF, DKIM, DMARC, and MX. SPF authorizes sending servers, DKIM signs messages cryptographically, DMARC sets policy for failures and provides reports, and MX ensures replies and bounces route correctly.',
+  },
+  {
+    q: 'How long should a new mailbox warm up?',
+    a: 'Until its health score and placement are stable at your target volume. Rather than guessing a fixed calendar date, ramp gradually and validate bounce, DNS, and placement signals before scaling cold volume.',
+  },
+  {
+    q: 'What causes sudden deliverability drops?',
+    a: 'Common causes include DNS records changed during website work, a new blocklist listing, bounce spikes from a poor list, volume exceeding mailbox caps, and complaint spikes from weak targeting.',
+  },
+  {
+    q: 'Why use secondary domains for cold email?',
+    a: 'Secondary domains isolate risk. If a sending domain reputation is damaged, your primary business domain and everyday corporate email remain unaffected, and sending can rotate to a clean domain.',
+  },
+  {
+    q: 'Does SyncLead monitor deliverability during live campaigns?',
+    a: 'Yes. DNS drift (SPF, DKIM, DMARC, MX), bounce classification, blocklist checks, daily caps, multi-IP rotation, and automatic quarantine run continuously while campaigns execute. A native seed-list placement and automated warmup suite is planned on our public roadmap.',
+  },
+];
+
+const relatedPages = [
+  {
+    href: '/cold-email-to-meeting-automation/',
+    tag: 'Pillar Guide',
+    label: 'Cold Email to Meeting Automation',
+    desc: 'How deliverability connects to intent scoring, booking, and recovery.',
+  },
+  {
+    href: '/sales-engagement-platform/',
+    tag: 'Platform',
+    label: 'Sales Engagement Platform',
+    desc: 'Email-first engagement built around inbox protection and meetings.',
+  },
+  {
+    href: '/automated-meeting-booking/',
+    tag: 'Scheduling',
+    label: 'Automated Meeting Booking',
+    desc: 'Turning the replies healthy deliverability wins into held meetings.',
+  },
+  {
+    href: '/cold-email-software-for-agencies/',
+    tag: 'Agencies',
+    label: 'Cold Email Software for Agencies',
+    desc: 'Per-client domain protection and operational isolation.',
+  },
+  {
+    href: '/alternatives/instantly/',
+    tag: 'Compare',
+    label: 'Instantly Alternatives',
+    desc: 'Deliverability guardrails vs sending volume and lead databases.',
+  },
+  {
+    href: '/alternatives/smartlead/',
+    tag: 'Compare',
+    label: 'Smartlead Alternatives',
+    desc: 'Infrastructure diagnostics vs native reply-to-meeting automation.',
+  },
+];
+---
+
+<GuideLayout
+  title="Email Deliverability Monitoring | SyncLead"
+  description="Monitor SPF, DKIM, DMARC, MX, warmup, mailbox health, bounces, blocklists, and inbox placement continuously with SyncLead deliverability monitoring."
+  slug="/email-deliverability-monitoring/"
+  eyebrow="Infrastructure · Deliverability Guardrails"
+  h1="Email Deliverability Monitoring: Protect Every"
+  h1Accent="Cold Email You Send"
+  lead="Email deliverability monitoring continuously watches the signals that decide whether mail reaches the inbox or disappears into spam: domain authentication, mailbox health, bounce patterns, blocklists, and placement. SyncLead builds continuous monitoring directly into the same system that sends campaigns and books meetings."
+  badgeTone="sky"
+  statusNote="DNS drift monitoring, multi-IP rotation, bounce quarantine, and blocklist checks are live today. Automated warmup pools, seed-list inbox placement testing, and Custom SMTP/IMAP are on our Engineering Roadmap."
+  breadcrumbs={breadcrumbs}
+  toc={toc}
+  relatedPages={relatedPages}
+  softwareDescription="Continuous email deliverability monitoring covering SPF, DKIM, DMARC, and MX drift checks, bounce classification, blocklist alerts, daily caps, and multi-IP rotation."
+  includeOffers={true}
+>
+  <p>
+    Deliverability is not a setup task you finish once. A domain that was healthy last month can drift when a DNS record changes, a mailbox can be flagged after one aggressive campaign, and a single blocklist entry can quietly cut reply rates for weeks. Teams that only check deliverability after results collapse have already burned domains and lost pipeline.
+  </p>
+
+  <LoopDiagram
+    variant="deliverability-pillars"
+    caption="One view of authentication, mailbox health, bounces, and blocklists across every sending mailbox."
+    ariaLabel="Four-quadrant diagram showing DNS Health, Mailbox Health, Bounce Signals, and Blocklists & Suppression"
+  />
+
+  <h2 id="what-is">What Is Email Deliverability Monitoring?</h2>
+  <p>
+    Deliverability describes whether email is accepted and placed where recipients can see it, as opposed to bouncing, being rejected, or landing in spam. Monitoring answers four questions at all times: Is the domain correctly authenticated? Is each mailbox healthy enough to send? Are recipients and mailbox providers accepting the mail? And is placement holding steady, or sliding?
+  </p>
+  <p>
+    Delivery means the receiving server accepted the message. Deliverability means it reached the inbox rather than the spam folder. A campaign can show strong delivery and still fail commercially if placement collapses. For cold email, monitoring is existential because outbound teams send from secondary domains and multiple mailboxes at volumes providers scrutinize.
+  </p>
+
+  <h2 id="auth-records">The Four Authentication Records: SPF, DKIM, DMARC, and MX</h2>
+  <ul>
+    <li><strong>SPF (Sender Policy Framework)</strong> lists the servers authorized to send mail for a domain. A missing or incorrect SPF record makes legitimate mail look forged.</li>
+    <li><strong>DKIM (DomainKeys Identified Mail)</strong> adds a cryptographic signature verified against a public key in DNS, proving the message was sent by the domain owner and unaltered in transit.</li>
+    <li><strong>DMARC (Domain-based Message Authentication, Reporting and Conformance)</strong> tells receiving servers what to do when SPF or DKIM fails and where to send reports, protecting your domain from spoofing.</li>
+    <li><strong>MX (Mail Exchange)</strong> directs incoming mail to the right mail servers so replies, bounces, and warmup exchanges route back reliably.</li>
+  </ul>
+  <p>
+    SyncLead verifies all four records when a mailbox connects and keeps checking them continuously. Drift alerts catch real-world failures — a record deleted during website work, a DKIM key rotated without updating DNS, or an SPF include dropped after changing tools.
+  </p>
+
+  <h2 id="warmup">Warmup: Building Reputation Before You Need It</h2>
+  <p>
+    A brand-new mailbox that immediately sends high-volume cold email looks like a spammer to mailbox providers. Warmup solves this by ramping sending gradually with natural reply exchanges before launching full cold volume.
+  </p>
+  <p>
+    SyncLead's integrated <strong>Mailbox Placement &amp; Deliverability Warmup Suite</strong> (ramp controls, peer warmup pool, and seed placement scoring) is currently <span class="inline-status">Planned</span> on our <a href="/roadmap/">product roadmap</a>. Keep two mistakes off the table in the meantime: impatience (launching full volume before reputation exists) and neglect (restarting a dormant mailbox at full speed).
+  </p>
+
+  <LoopDiagram
+    variant="warmup-ramp"
+    caption="Illustrative warmup ramp: sending volume grows gradually as reputation signals build. Automated warmup suite is planned on the roadmap."
+    ariaLabel="Illustrative line chart showing gradual mailbox warmup sending volume from Day 1 through Week 4 to Steady state"
+  />
+
+  <h2 id="mailbox-health">Mailbox Health, Daily Caps, and Sender Rotation</h2>
+  <p>
+    Every mailbox has a safe sending envelope. Exceed it and providers throttle, filter, or flag the account. SyncLead enforces daily caps per mailbox, spreads campaigns across multiple mailboxes with sender rotation, and matches sending behavior to Google Workspace and Microsoft 365. Multi-IP sending pools, subnet isolation (Scale+), and dedicated IP rotation pools keep one mailbox's issue from contaminating the rest of the fleet.
+  </p>
+
+  <ProductVisual
+    src="/images/pages/mailbox-health-accounts.webp"
+    alt="SyncLead mailbox health screen showing healthy connected accounts and daily limits"
+    caption="Mailbox health, DNS status, and daily caps stay visible per sender."
+    width={1600}
+    height={831}
+    label="app.synclead.io/accounts"
+  />
+
+  <p>
+    When health trends down, the response is mechanical rather than panicked — lower volume on that mailbox, shift load to healthier senders, verify DNS records, and tighten list targeting. This infrastructure layer sits directly inside the broader <a href="/sales-engagement-platform/">sales engagement platform</a>.
+  </p>
+
+  <h2 id="bounces">Bounce Monitoring and Automatic Quarantine</h2>
+  <p>
+    A hard bounce means the address does not exist; a soft bounce signals a temporary server or inbox issue. High bounce rates destroy reputation rapidly because they resemble scraped lists. SyncLead classifies bounces, quarantines bad addresses automatically, suppresses unsubscribes across campaigns, verifies leads before sending, and enforces workspace blocklists for contacts and companies.
+  </p>
+
+  <h2 id="blocklists">Blocklist Monitoring</h2>
+  <p>
+    Blocklists (blacklists) track domains and IP addresses linked to spam. A listing can happen silently from a complaint spike or shared IP neighbor. Early detection matters because delisting takes time — while delisting proceeds, sender rotation shifts volume onto clean mailboxes and secondary domains.
+  </p>
+
+  <h2 id="placement">Placement Monitoring: Inbox vs. Spam</h2>
+  <p>
+    Placement monitoring answers the question delivery statistics cannot: where did the mail land? A campaign with stable delivery but falling inbox placement is being quietly filtered days before reply rates visibly drop. Our automated seed-list inbox placement heatmap and emergency spam-pause triggers are <span class="inline-status">Planned</span> as part of the upcoming Warmup &amp; Placement Suite on our <a href="/roadmap/">roadmap</a>.
+  </p>
+
+  <LoopDiagram
+    variant="placement-trends"
+    caption="Placement trends reveal filtering problems days before reply rates collapse. Automated seed-list placement testing is planned on the roadmap."
+    ariaLabel="Illustrative inbox placement trend chart across Google Workspace and Microsoft 365 showing an early dip alert, sender rotation, and recovery"
+  />
+
+  <h2 id="checklist">The Deliverability Monitoring Checklist</h2>
+  <p>Use this checklist to audit any outbound sending operation, whether or not it runs on SyncLead.</p>
+  <ComparisonTable
+    mode="matrix"
+    columns={['Area', 'What to monitor', 'Healthy sign', 'Warning sign']}
+    rows={checklistRows}
+  />
+
+  <h2 id="how-synclead">How SyncLead Monitors Continuously</h2>
+  <p>
+    SyncLead treats monitoring as a property of the sending system, not a separate report. Mailboxes connect through OAuth for Google Workspace and Microsoft 365 — custom SMTP and IMAP support is currently on the roadmap for teams using other providers. Authentication is verified at setup and monitored continuously for drift afterward. Daily caps, multi-IP rotation, provider matching, pool isolation, bounce classification, quarantine, unsubscribe suppression, and blocklist monitoring protect every live campaign.
+  </p>
+
+  <ProductVisual
+    src="/images/pages/campaigns-dashboard.webp"
+    alt="SyncLead campaigns dashboard showing sent, opens, replies and opportunities per campaign"
+    caption="Every campaign reports replies and opportunities alongside infrastructure health."
+    width={1600}
+    height={831}
+    label="app.synclead.io/campaigns"
+  />
+
+  <p>
+    Compare this unified model against sending-first tools in our <a href="/alternatives/instantly/">Instantly alternative</a> and <a href="/alternatives/smartlead/">Smartlead alternative</a> guides. Agencies protecting multiple client domains can review isolation controls under <a href="/cold-email-software-for-agencies/">cold email software for agencies</a>. Everything downstream — <a href="/automated-meeting-booking/">automated meeting booking</a> and no-show recovery — depends on that first email landing in the inbox. See the complete loop in <a href="/cold-email-to-meeting-automation/">cold email to meeting automation</a>.
+  </p>
+
+  <h2 id="limitations">Limitations and Honest Expectations</h2>
+  <p>
+    Monitoring reduces risk; it does not repeal the rules of cold email. No tool can guarantee inbox placement, because providers weigh recipient behavior, complaint rates, list quality, and message relevance alongside technical signals. Teams still need legitimate targeting, honest copy, working unsubscribes, and restrained volume — and secondary domains remain essential because monitoring cannot rescue a burned primary domain.
+  </p>
+
+  <FaqAccordion faqs={faqs} />
+</GuideLayout>

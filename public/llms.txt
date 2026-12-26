@@ -65,14 +65,28 @@
 ## Documentation & Key Site Pages
 
 - [Homepage](https://synclead.io/): Full platform overview, interactive infrastructure monitor, and feature breakdown.
-- [Pricing](https://synclead.io/pricing): Comprehensive tier comparison matrix, credit breakdown, and deliverability FAQs.
-- [Engineering Roadmap](https://synclead.io/roadmap): Prioritized feature delivery schedule and live architectural foundations.
-- [Careers](https://synclead.io/careers): Open engineering disciplines and remote-first mission.
-- [Press Kit](https://synclead.io/press): Media boilerplate, corporate verification facts, and official brand assets.
-- [Terms of Service](https://synclead.io/terms): Master service agreement, acceptable use clauses, and SLA terms.
-- [Privacy Policy](https://synclead.io/privacy): GDPR/CCPA data handling, security architecture, and encryption policies.
-- [Acceptable Use Policy](https://synclead.io/acceptable-use): Outbound compliance rules and sender conduct guidelines.
-- [Refund Policy](https://synclead.io/refund): Cancellation and refund policy terms.
+- [Pricing](https://synclead.io/pricing/): Comprehensive tier comparison matrix, credit breakdown, and deliverability FAQs.
+- [Engineering Roadmap](https://synclead.io/roadmap/): Prioritized feature delivery schedule and live architectural foundations.
+- [Careers](https://synclead.io/careers/): Open engineering disciplines and remote-first mission.
+- [Press Kit](https://synclead.io/press/): Media boilerplate, corporate verification facts, and official brand assets.
+- [Terms of Service](https://synclead.io/terms/): Master service agreement, acceptable use clauses, and SLA terms.
+- [Privacy Policy](https://synclead.io/privacy/): GDPR/CCPA data handling, security architecture, and encryption policies.
+- [Acceptable Use Policy](https://synclead.io/acceptable-use/): Outbound compliance rules and sender conduct guidelines.
+- [Refund Policy](https://synclead.io/refund/): Cancellation and refund policy terms.
+
+## Solutions & Platform Guides
+
+- [Cold Email to Meeting Automation](https://synclead.io/cold-email-to-meeting-automation/): Pillar guide covering the full state-aware reply-to-meeting loop.
+- [Sales Engagement Platform](https://synclead.io/sales-engagement-platform/): Email-first sales engagement built around booked meetings and shared state.
+- [Email Deliverability Monitoring](https://synclead.io/email-deliverability-monitoring/): Continuous SPF, DKIM, DMARC, MX drift checks, bounce quarantine, and blocklist monitoring.
+- [Automated Meeting Booking](https://synclead.io/automated-meeting-booking/): Prefilled booking pages, round-robin routing, reminders, and no-show recovery.
+- [Cold Email Software for Agencies](https://synclead.io/cold-email-software-for-agencies/): Multi-client isolation, campaign delegation, roles, and meeting-first reporting.
+
+## Vendor Comparisons
+
+- [Instantly Alternatives](https://synclead.io/alternatives/instantly/): SyncLead vs Instantly comparison covering reply intent, booking state, and recovery.
+- [Smartlead Alternatives](https://synclead.io/alternatives/smartlead/): SyncLead vs Smartlead comparison for outbound agencies selling meetings.
+- [Calendly Alternatives](https://synclead.io/alternatives/calendly/): SyncLead vs Calendly comparison for outbound sales teams.
 
 ## Full LLM Reference
 

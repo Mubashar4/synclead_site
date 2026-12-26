@@ -1,0 +1,128 @@
+---
+/**
+ * FaqAccordion.astro — Accessible FAQ accordion synced with FAQPage JSON-LD.
+ */
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
+interface Props {
+  faqs: FaqItem[];
+  heading?: string;
+  id?: string;
+}
+
+const { faqs, heading = 'Frequently asked questions', id = 'faq' } = Astro.props;
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
+---
+
+<section class="faq-block" id={id} data-reveal>
+  <p class="faq-eyebrow">FAQ</p>
+  <h2 class="faq-heading">{heading}</h2>
+  <div class="faq-list">
+    {faqs.map((item) => (
+      <details class="faq-item">
+        <summary class="faq-question">
+          <span>{item.q}</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </summary>
+        <div class="faq-answer">
+          <p>{item.a}</p>
+        </div>
+      </details>
+    ))}
+  </div>
+</section>
+
+<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+<style>
+  .faq-block {
+    margin-top: 56px;
+    padding-top: 44px;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 104px;
+  }
+  .faq-eyebrow {
+    font: 600 10.5px var(--f-mono);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-sky);
+    margin: 0 0 8px;
+  }
+  .faq-heading {
+    font: 700 clamp(24px, 3vw, 32px)/1.2 var(--f-ui);
+    color: #fff;
+    letter-spacing: -0.02em;
+    margin: 0 0 24px;
+  }
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .faq-item {
+    background: rgba(10, 15, 29, 0.78);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .faq-item:hover {
+    border-color: var(--line-2);
+  }
+  .faq-item[open] {
+    border-color: rgba(65, 200, 255, 0.35);
+    background: rgba(14, 22, 38, 0.9);
+  }
+  .faq-question {
+    list-style: none;
+    cursor: pointer;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font: 600 15px/1.4 var(--f-ui);
+    color: var(--ink);
+  }
+  .faq-question::-webkit-details-marker {
+    display: none;
+  }
+  .faq-icon {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid var(--line-2);
+    display: grid;
+    place-items: center;
+    font: 500 16px/1 var(--f-mono);
+    color: var(--color-sky);
+    transition: transform 0.22s var(--ease), background 0.2s ease;
+  }
+  .faq-item[open] .faq-icon {
+    transform: rotate(45deg);
+    background: rgba(65, 200, 255, 0.12);
+  }
+  .faq-answer {
+    padding: 0 20px 18px;
+  }
+  .faq-answer p {
+    margin: 0;
+    font: 400 14.5px/1.68 var(--f-ui);
+    color: var(--ink-2);
+  }
+</style>

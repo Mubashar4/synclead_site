@@ -11,12 +11,26 @@ interface Props {
   title: string;
   description: string;
   noindex?: boolean;
+  ogType?: 'website' | 'article';
+  includeDefaultSoftwareSchema?: boolean;
 }
 
-const { title, description, noindex } = Astro.props;
+const {
+  title,
+  description,
+  noindex,
+  ogType,
+  includeDefaultSoftwareSchema,
+} = Astro.props;
 ---
 
-<BaseLayout title={title} description={description} noindex={noindex}>
+<BaseLayout
+  title={title}
+  description={description}
+  noindex={noindex}
+  ogType={ogType}
+  includeDefaultSoftwareSchema={includeDefaultSoftwareSchema}
+>
   <slot name="head" slot="head" />
   <Navbar />
   <main id="main">

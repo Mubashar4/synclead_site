@@ -21,9 +21,16 @@ interface Props {
   description: string;
   ogType?: 'website' | 'article';
   noindex?: boolean;
+  includeDefaultSoftwareSchema?: boolean;
 }
 
-const { title, description, ogType = 'website', noindex = false } = Astro.props;
+const {
+  title,
+  description,
+  ogType = 'website',
+  noindex = false,
+  includeDefaultSoftwareSchema = true,
+} = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImageURL = new URL('/og-image.png', Astro.site).href;
 ---
@@ -77,9 +84,10 @@ const ogImageURL = new URL('/og-image.png', Astro.site).href;
   <script type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": "https://synclead.io/#organization",
     "name": "SyncLead",
     "legalName": "SYNCLEAD LTD",
-    "url": "https://synclead.io",
+    "url": "https://synclead.io/",
     "logo": "https://synclead.io/logo-full-on-light.svg",
     "sameAs": [
       "https://www.linkedin.com/company/synclead",
@@ -96,42 +104,45 @@ const ogImageURL = new URL('/og-image.png', Astro.site).href;
   <script type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": "https://synclead.io/#website",
     "name": "SyncLead",
     "alternateName": ["SyncLead.io", "SyncLead Platform"],
-    "url": "https://synclead.io",
+    "url": "https://synclead.io/",
     "description": "Cold outreach deliverability protection and automated calendar scheduling in one platform."
   })} />
 
-  <!-- Structured Data: SoftwareApplication -->
-  <script type="application/ld+json" set:html={JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "SyncLead",
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "All (Web Browser / Cloud Platform)",
-    "description": "Enterprise-grade cold email automation, continuous DNS deliverability checks, and native round-robin calendar booking.",
-    "url": "https://synclead.io",
-    "offers": [
-      {
-        "@type": "Offer",
-        "name": "Pro Plan",
-        "price": "149.00",
-        "priceCurrency": "USD",
-        "billingDuration": "P1M",
-        "availability": "https://schema.org/InStock",
-        "url": "https://synclead.io/pricing"
-      },
-      {
-        "@type": "Offer",
-        "name": "Scale Plan",
-        "price": "399.00",
-        "priceCurrency": "USD",
-        "billingDuration": "P1M",
-        "availability": "https://schema.org/InStock",
-        "url": "https://synclead.io/pricing"
-      }
-    ]
-  })} />
+  {includeDefaultSoftwareSchema && (
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "@id": "https://synclead.io/#software",
+      "name": "SyncLead",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "All (Web Browser / Cloud Platform)",
+      "description": "Enterprise-grade cold email automation, continuous DNS deliverability checks, and native round-robin calendar booking.",
+      "url": "https://synclead.io/",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Pro Plan",
+          "price": "149.00",
+          "priceCurrency": "USD",
+          "billingDuration": "P1M",
+          "availability": "https://schema.org/InStock",
+          "url": "https://synclead.io/pricing/"
+        },
+        {
+          "@type": "Offer",
+          "name": "Scale Plan",
+          "price": "399.00",
+          "priceCurrency": "USD",
+          "billingDuration": "P1M",
+          "availability": "https://schema.org/InStock",
+          "url": "https://synclead.io/pricing/"
+        }
+      ]
+    })} />
+  )}
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>

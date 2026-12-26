@@ -1,0 +1,757 @@
+---
+/**
+ * LoopDiagram.astro — Native Dark Cinema HTML/CSS diagrams with lightweight SVG connectors.
+ * Palette strictly follows DESIGN_SYSTEM.md: Sky (#41C8FF) + Violet (#9D8BFF).
+ * Zero fixed-coordinate <svg><text> blocks so copy stays crisp, accessible, and responsive at 375px.
+ */
+export type DiagramVariant = 'loop' | 'intent-routing' | 'agency-workspaces' | 'tool-consolidation' | 'booking-flow' | 'state-lifecycle' | 'deliverability-pillars' | 'warmup-ramp' | 'placement-trends';
+
+interface Props {
+  variant: DiagramVariant;
+  caption?: string;
+  ariaLabel?: string;
+}
+
+const { variant, caption, ariaLabel } = Astro.props;
+---
+
+<figure class="ld-wrap" data-reveal>
+  <div class="ld-card" role="img" aria-label={ariaLabel || caption || 'SyncLead workflow diagram'}>
+    {variant === 'loop' && (
+      <div class="ld-inner">
+        <div class="ld-head">
+          <span class="ld-eyebrow">ARCHITECTURE</span>
+          <h3 class="ld-title">The Cold Email to Meeting Loop</h3>
+          <p class="ld-sub">One state-aware engine from first send to attended call</p>
+        </div>
+        <ol class="ld-grid ld-cols-3 ld-connected">
+          <li class="ld-node node-sky">
+            <span class="node-step">01</span>
+            <strong>Infrastructure</strong>
+            <p>OAuth mailboxes, secondary domains, SPF / DKIM / DMARC / MX</p>
+          </li>
+          <li class="ld-node node-sky">
+            <span class="node-step">02 <em class="node-tag">Planned</em></span>
+            <strong>Warmup Suite</strong>
+            <p>Ramp-up cadence, health score, and seed placement testing</p>
+          </li>
+          <li class="ld-node node-sky">
+            <span class="node-step">03</span>
+            <strong>Campaigns</strong>
+            <p>Multi-step sequences, variants, spintax, daily caps</p>
+          </li>
+          <li class="ld-node node-violet">
+            <span class="node-step">04</span>
+            <strong>AI Intent</strong>
+            <p>Replies classified by intent in one unified inbox</p>
+          </li>
+          <li class="ld-node node-violet">
+            <span class="node-step">05</span>
+            <strong>Automated Booking</strong>
+            <p>Prefilled pages, live sync, round-robin availability</p>
+          </li>
+          <li class="ld-node node-violet">
+            <span class="node-step">06</span>
+            <strong>No-Show Recovery</strong>
+            <p>Reminders, outcome detection, and rebooking loop</p>
+          </li>
+        </ol>
+      </div>
+    )}
+
+    {variant === 'intent-routing' && (
+      <div class="ld-inner">
+        <div class="ld-head">
+          <span class="ld-eyebrow">UNIFIED INBOX</span>
+          <h3 class="ld-title">AI Intent Routing</h3>
+          <p class="ld-sub">Every reply gets a clear next step instead of sitting buried in the inbox</p>
+        </div>
+        <div class="ld-branch">
+          <div class="ld-node node-sky ld-source">
+            <span class="node-step">INBOUND</span>
+            <strong>Prospect Reply</strong>
+            <p>Classified in real time across Google Workspace &amp; Microsoft 365 mailboxes</p>
+          </div>
+          <div class="ld-connector" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5" /></svg>
+          </div>
+          <ul class="ld-targets">
+            <li class="ld-target node-sky">
+              <span class="t-dot dot-ok"></span>
+              <div>
+                <strong>Interested <em class="node-tag inline">Rolling Out</em></strong>
+                <p>Sequence stops · automated booking path ready</p>
+              </div>
+            </li>
+            <li class="ld-target node-violet">
+              <span class="t-dot dot-violet"></span>
+              <div>
+                <strong>Send Details</strong>
+                <p>Context reply surfaced with suggested next action</p>
+              </div>
+            </li>
+            <li class="ld-target node-muted">
+              <span class="t-dot dot-muted"></span>
+              <div>
+                <strong>Not Interested</strong>
+                <p>Sequence stops · contact suppressed cleanly</p>
+              </div>
+            </li>
+            <li class="ld-target node-warn">
+              <span class="t-dot dot-warn"></span>
+              <div>
+                <strong>Out of Office</strong>
+                <p>Paused automatically and resumed later</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    )}
+
+    {variant === 'agency-workspaces' && (
+      <div class="ld-inner">
+        <div class="ld-head">
+          <span class="ld-eyebrow">MULTI-CLIENT MODEL <em class="node-tag inline">In Dev</em></span>
+          <h3 class="ld-title">Agency Client Workspaces</h3>
+          <p class="ld-sub">One control layer above isolated client accounts, domains, and calendars</p>
+        </div>
+        <div class="ld-tree">
+          <div class="ld-node node-violet ld-root">
+            <span class="node-step">CONTROL LAYER</span>
+            <strong>Agency Workspace</strong>
+            <p>Roles, campaign-level delegation, unified billing, and cross-client reporting</p>
+          </div>
+          <div class="ld-tree-stem" aria-hidden="true">
+            <svg viewBox="0 0 600 32" preserveAspectRatio="none">
+              <path d="M300 0 V14 M100 14 H500 M100 14 V32 M300 14 V32 M500 14 V32" />
+            </svg>
+          </div>
+          <div class="ld-grid ld-cols-3">
+            <div class="ld-node node-sky">
+              <span class="node-step">TENANT 01</span>
+              <strong>Client A</strong>
+              <p>Dedicated mailboxes, DNS monitoring, campaigns, inbox, and booking links</p>
+            </div>
+            <div class="ld-node node-sky">
+              <span class="node-step">TENANT 02</span>
+              <strong>Client B</strong>
+              <p>Separate sending pools, contact blocklists, round-robin hosts, and CRM sync</p>
+            </div>
+            <div class="ld-node node-sky">
+              <span class="node-step">TENANT 03</span>
+              <strong>Client C</strong>
+              <p>Isolated data, activity logs, delegated permissions, and reporting views</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    )}
+
+    {variant === 'tool-consolidation' && (
+      <div class="ld-inner">
+        <div class="ld-head">
+          <span class="ld-eyebrow">CONSOLIDATION</span>
+          <h3 class="ld-title">One Engine, Fewer Disconnected Tools</h3>
+          <p class="ld-sub">Outreach, intent, scheduling, and recovery inside one shared state machine</p>
+        </div>
+        <div class="ld-grid ld-cols-3">
+          <div class="ld-node node-muted">
+            <span class="node-step">REPLACED</span>
+            <strong>Sending Tool</strong>
+            <p>Multi-step campaigns and sequences</p>
+          </div>
+          <div class="ld-node node-muted">
+            <span class="node-step">ON ROADMAP</span>
+            <strong>Warmup Tool</strong>
+            <p>Reputation building &amp; placement</p>
+          </div>
+          <div class="ld-node node-muted">
+            <span class="node-step">REPLACED</span>
+            <strong>Inbox Tool</strong>
+            <p>Reply triage &amp; intent scoring</p>
+          </div>
+          <div class="ld-node node-muted">
+            <span class="node-step">REPLACED</span>
+            <strong>Booking Tool</strong>
+            <p>Calendar links &amp; round-robin</p>
+          </div>
+          <div class="ld-node node-muted">
+            <span class="node-step">REPLACED</span>
+            <strong>Recovery Tool</strong>
+            <p>Reminders &amp; missed-call rebooking</p>
+          </div>
+          <div class="ld-node node-highlight">
+            <span class="node-step">SYNCLEAD</span>
+            <strong>Shared State Loop</strong>
+            <p>Reply, booking, cancel, and no-show stay connected in one record</p>
+          </div>
+        </div>
+      </div>
+    )}
+
+    {variant === 'booking-flow' && (
+      <div class="ld-inner">
+        <div class="ld-head">
+          <span class="ld-eyebrow">SCHEDULING LOOP</span>
+          <h3 class="ld-title">Automated Meeting Booking</h3>
+          <p class="ld-sub">From positive cold email reply to confirmed, protected calendar event</p>
+        </div>
+        <ol class="ld-grid ld-cols-3 ld-connected">
+          <li class="ld-node node-sky">
+            <span class="node-step">01</span>
+            <strong>Reply Detected</strong>
+            <p>AI intent scores positive interest immediately</p>
+          </li>
+          <li class="ld-node node-sky">
+            <span class="node-step">02</span>
+            <strong>Prefilled Page</strong>
+            <p>Known lead details carry into the booking form</p>
+          </li>
+          <li class="ld-node node-sky">
+            <span class="node-step">03</span>
+            <strong>Live Availability</strong>
+            <p>Timezone detection, busy blocks, round-robin</p>
+          </li>
+          <li class="ld-node node-violet">
+            <span class="node-step">04</span>
+            <strong>Invite &amp; Stop</strong>
+            <p>Meet / Teams / Zoom link sent · sequence stops</p>
+          </li>
+          <li class="ld-node node-violet">
+            <span class="node-step">05</span>
+            <strong>Reminders</strong>
+            <p>Confirmation, reschedule, and cancel links</p>
+          </li>
+          <li class="ld-node node-violet">
+            <span class="node-step">06</span>
+            <strong>No-Show Recovery</strong>
+            <p>Autonomous rebooking loop if a call is missed</p>
+          </li>
+        </ol>
+      </div>
+    )}
+
+    {variant === 'state-lifecycle' && (
+      <div class="ld-inner">
+        <div class="ld-head">
+          <span class="ld-eyebrow">STATE MACHINE</span>
+          <h3 class="ld-title">State-Aware Lead Lifecycle</h3>
+          <p class="ld-sub">Booking, rescheduling, cancellation, and no-shows each trigger the right next step</p>
+        </div>
+        <div class="ld-spine">
+          <div class="ld-pill-step step-sky">Contacted</div>
+          <span class="ld-arr" aria-hidden="true">→</span>
+          <div class="ld-pill-step step-sky">Replied · Intent</div>
+          <span class="ld-arr" aria-hidden="true">→</span>
+          <div class="ld-pill-step step-violet">Meeting Booked<small>Sequence stopped</small></div>
+        </div>
+        <div class="ld-grid ld-cols-4 ld-outcomes">
+          <div class="ld-node node-ok">
+            <span class="node-step">ATTENDED</span>
+            <strong>Advance Deal</strong>
+            <p>Updates lead status and syncs outcome to HubSpot</p>
+          </div>
+          <div class="ld-node node-sky">
+            <span class="node-step">RESCHEDULED</span>
+            <strong>Hold Sequence</strong>
+            <p>Calendar updates cleanly; outbound stays paused</p>
+          </div>
+          <div class="ld-node node-violet">
+            <span class="node-step">CANCELLED</span>
+            <strong>Rebooking Path</strong>
+            <p>Reroutes to focused recovery, never cold restart</p>
+          </div>
+          <div class="ld-node node-warn">
+            <span class="node-step">NO-SHOW</span>
+            <strong>Recovery Loop</strong>
+            <p>Sends prefilled rebooking invite automatically</p>
+          </div>
+        </div>
+      </div>
+    )}
+
+    {variant === 'deliverability-pillars' && (
+      <div class="ld-inner">
+        <div class="ld-head">
+          <span class="ld-eyebrow">CONTINUOUS TELEMETRY</span>
+          <h3 class="ld-title">Deliverability Monitoring</h3>
+          <p class="ld-sub">Core signals watched continuously before sender reputation drops</p>
+        </div>
+        <div class="ld-grid ld-cols-2">
+          <div class="ld-node node-sky">
+            <span class="node-step">LIVE</span>
+            <strong>DNS Health</strong>
+            <p>SPF, DKIM, DMARC, and MX verification with continuous drift alerts</p>
+          </div>
+          <div class="ld-node node-sky">
+            <span class="node-step">LIVE + PLANNED</span>
+            <strong>Mailbox Health</strong>
+            <p>Daily caps, multi-IP rotation, provider matching, and roadmap warmup suite</p>
+          </div>
+          <div class="ld-node node-violet">
+            <span class="node-step">LIVE</span>
+            <strong>Bounce Signals</strong>
+            <p>Hard/soft bounce classification with automatic quarantine on risky addresses</p>
+          </div>
+          <div class="ld-node node-violet">
+            <span class="node-step">LIVE</span>
+            <strong>Blocklists &amp; Suppression</strong>
+            <p>Workspace blocklists, unsubscribe enforcement, and reputation alerts</p>
+          </div>
+        </div>
+      </div>
+    )}
+
+    {variant === 'warmup-ramp' && (
+      <div class="ld-inner">
+        <div class="ld-head">
+          <span class="ld-eyebrow">ILLUSTRATIVE RAMP <em class="node-tag inline">Warmup Suite Planned</em></span>
+          <h3 class="ld-title">Mailbox Warmup Ramp</h3>
+          <p class="ld-sub">Sending volume builds gradually as engagement and DNS trust signals mature</p>
+        </div>
+        <div class="ld-chart-box">
+          <div class="ld-chart-legend">
+            <span class="lg-item"><i class="lg-line lg-sky"></i> Illustrative daily sending volume</span>
+            <span class="lg-item"><i class="lg-dot lg-violet"></i> Health milestone</span>
+          </div>
+          <svg class="ld-spark" viewBox="0 0 520 130" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="warmGrad" x1="0" y1="0" x2="520" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#9D8BFF" />
+                <stop offset="100%" stop-color="#41C8FF" />
+              </linearGradient>
+              <linearGradient id="warmArea" x1="0" y1="0" x2="0" y2="130" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#41C8FF" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#41C8FF" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <line x1="0" y1="26" x2="520" y2="26" stroke="rgba(151,166,199,0.12)" stroke-dasharray="4 6" />
+            <line x1="0" y1="66" x2="520" y2="66" stroke="rgba(151,166,199,0.12)" stroke-dasharray="4 6" />
+            <line x1="0" y1="106" x2="520" y2="106" stroke="rgba(151,166,199,0.18)" />
+            <path d="M16 102 L114 88 L212 68 L310 46 L408 30 L504 20 L504 106 L16 106 Z" fill="url(#warmArea)" />
+            <path d="M16 102 L114 88 L212 68 L310 46 L408 30 L504 20" stroke="url(#warmGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="16" cy="102" r="5" fill="#9D8BFF" />
+            <circle cx="114" cy="88" r="5" fill="#9194FF" />
+            <circle cx="212" cy="68" r="5" fill="#7DA2FF" />
+            <circle cx="310" cy="46" r="5" fill="#63B3FF" />
+            <circle cx="408" cy="30" r="5" fill="#4FC0FF" />
+            <circle cx="504" cy="20" r="5.5" fill="#41C8FF" />
+          </svg>
+          <div class="ld-x-axis">
+            <span>Day 1</span>
+            <span>Week 1</span>
+            <span>Week 2</span>
+            <span>Week 3</span>
+            <span>Week 4</span>
+            <span>Steady state</span>
+          </div>
+        </div>
+      </div>
+    )}
+
+    {variant === 'placement-trends' && (
+      <div class="ld-inner">
+        <div class="ld-head">
+          <span class="ld-eyebrow">ILLUSTRATIVE TELEMETRY <em class="node-tag inline">Seed Suite Planned</em></span>
+          <h3 class="ld-title">Inbox Placement vs. Spam Filtering</h3>
+          <p class="ld-sub">Tracking inbox placement by provider surfaces filtering dips before reply rates drop</p>
+        </div>
+        <div class="ld-chart-box">
+          <div class="ld-chart-legend">
+            <span class="lg-item"><i class="lg-line lg-sky"></i> Google Workspace (Inbox %)</span>
+            <span class="lg-item"><i class="lg-line lg-violet"></i> Microsoft 365 (Inbox %)</span>
+          </div>
+          <svg class="ld-spark" viewBox="0 0 520 130" fill="none" aria-hidden="true">
+            <line x1="0" y1="22" x2="520" y2="22" stroke="rgba(151,166,199,0.12)" stroke-dasharray="4 6" />
+            <line x1="0" y1="62" x2="520" y2="62" stroke="rgba(151,166,199,0.12)" stroke-dasharray="4 6" />
+            <line x1="0" y1="102" x2="520" y2="102" stroke="rgba(151,166,199,0.18)" />
+            <rect x="268" y="14" width="110" height="88" rx="8" fill="rgba(245,183,78,0.08)" stroke="rgba(245,183,78,0.28)" stroke-dasharray="4 4" />
+            <path d="M16 26 L108 24 L200 28 L292 44 L348 56 L422 30 L504 24" stroke="#41C8FF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M16 32 L108 30 L200 34 L292 60 L348 70 L422 38 L504 30" stroke="#9D8BFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="348" cy="56" r="5" fill="#F5B74E" />
+            <circle cx="348" cy="70" r="5" fill="#F5B74E" />
+          </svg>
+          <div class="ld-x-axis">
+            <span>Wk 1</span>
+            <span>Wk 2</span>
+            <span>Wk 3</span>
+            <span class="ax-warn">Dip alert</span>
+            <span>Rotated</span>
+            <span>Recovered</span>
+          </div>
+        </div>
+      </div>
+    )}
+
+    <div class="ld-foot">
+      <span class="ld-brand">SyncLead</span>
+      <span class="ld-tag">Stop counting sends. Start counting meetings.</span>
+    </div>
+  </div>
+  {caption && <figcaption class="ld-cap">{caption}</figcaption>}
+</figure>
+
+<style>
+  .ld-wrap {
+    margin: 32px 0;
+  }
+  .ld-card {
+    background:
+      radial-gradient(640px 260px at 88% 0%, rgba(65, 200, 255, 0.08), transparent 60%),
+      radial-gradient(520px 240px at 8% 100%, rgba(157, 139, 255, 0.09), transparent 60%),
+      #080d19;
+    border: 1px solid var(--line-2);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 28px 66px -28px rgba(0, 0, 0, 0.85);
+  }
+  .ld-inner {
+    padding: 26px 26px 22px;
+  }
+  .ld-head {
+    margin-bottom: 20px;
+  }
+  .ld-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font: 600 9.5px var(--f-mono);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-sky);
+    margin-bottom: 8px;
+  }
+  .ld-title {
+    margin: 0;
+    font: 700 clamp(19px, 2.3vw, 24px)/1.25 var(--f-ui);
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+  .ld-sub {
+    margin: 5px 0 0;
+    font: 400 13.5px/1.5 var(--f-ui);
+    color: var(--ink-2);
+  }
+
+  .ld-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .ld-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ld-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ld-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  .ld-node {
+    background: rgba(14, 22, 38, 0.85);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 14px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .ld-node strong {
+    font: 600 14.5px/1.3 var(--f-ui);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .ld-node p {
+    margin: 0;
+    font: 400 12.5px/1.5 var(--f-ui);
+    color: var(--ink-2);
+  }
+  .node-step {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font: 600 9.5px var(--f-mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .node-sky {
+    border-color: rgba(65, 200, 255, 0.34);
+    box-shadow: inset 0 1px 0 rgba(65, 200, 255, 0.14);
+  }
+  .node-sky .node-step { color: var(--color-sky); }
+  .node-violet {
+    border-color: rgba(157, 139, 255, 0.36);
+    box-shadow: inset 0 1px 0 rgba(157, 139, 255, 0.14);
+  }
+  .node-violet .node-step { color: var(--color-violet-2); }
+  .node-ok { border-color: rgba(61, 214, 140, 0.35); }
+  .node-ok .node-step { color: var(--color-ok); }
+  .node-warn { border-color: rgba(245, 183, 78, 0.35); }
+  .node-warn .node-step { color: var(--color-warn); }
+  .node-muted { border-color: rgba(151, 166, 199, 0.18); background: rgba(10, 15, 29, 0.6); }
+  .node-highlight {
+    border-color: rgba(65, 200, 255, 0.55);
+    background: linear-gradient(145deg, rgba(65, 200, 255, 0.12), rgba(157, 139, 255, 0.14));
+  }
+  .node-highlight .node-step { color: var(--color-sky-2); }
+  .node-tag {
+    font-style: normal;
+    font: 600 8.5px var(--f-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-warn);
+    background: rgba(245, 183, 78, 0.12);
+    border: 1px solid rgba(245, 183, 78, 0.32);
+    border-radius: 999px;
+    padding: 2px 7px;
+    white-space: nowrap;
+  }
+  .node-tag.inline {
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  /* Branch layout (Intent Routing) */
+  .ld-branch {
+    display: grid;
+    grid-template-columns: 0.85fr 32px 1.25fr;
+    align-items: center;
+    gap: 12px;
+  }
+  .ld-connector {
+    display: grid;
+    place-items: center;
+    color: var(--color-sky);
+  }
+  .ld-connector svg {
+    width: 24px;
+    height: 24px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ld-targets {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .ld-target {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: rgba(14, 22, 38, 0.85);
+    border: 1px solid var(--line);
+  }
+  .ld-target strong {
+    font: 600 13.5px/1.3 var(--f-ui);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .ld-target p {
+    margin: 2px 0 0;
+    font: 400 12.5px/1.45 var(--f-ui);
+    color: var(--ink-2);
+  }
+  .t-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-top: 5px;
+    flex: none;
+  }
+  .dot-ok { background: var(--color-ok); box-shadow: 0 0 8px rgba(61, 214, 140, 0.55); }
+  .dot-violet { background: var(--color-violet); }
+  .dot-warn { background: var(--color-warn); }
+  .dot-muted { background: var(--ink-3); }
+
+  /* Tree layout (Agency) */
+  .ld-tree {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ld-root {
+    max-width: 440px;
+    margin: 0 auto;
+    width: 100%;
+    text-align: center;
+  }
+  .ld-root .node-step,
+  .ld-root strong {
+    justify-content: center;
+  }
+  .ld-tree-stem {
+    height: 28px;
+    width: 100%;
+  }
+  .ld-tree-stem svg {
+    width: 100%;
+    height: 100%;
+    stroke: rgba(157, 139, 255, 0.55);
+    stroke-width: 2;
+    fill: none;
+  }
+
+  /* Spine + Outcomes (State Lifecycle) */
+  .ld-spine {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .ld-pill-step {
+    padding: 9px 16px;
+    border-radius: 999px;
+    font: 600 13px/1.2 var(--f-ui);
+    color: #fff;
+    text-align: center;
+  }
+  .ld-pill-step small {
+    display: block;
+    font: 500 9.5px var(--f-mono);
+    letter-spacing: 0.08em;
+    color: var(--color-violet-2);
+    margin-top: 2px;
+  }
+  .step-sky {
+    background: rgba(65, 200, 255, 0.12);
+    border: 1px solid rgba(65, 200, 255, 0.42);
+  }
+  .step-violet {
+    background: rgba(157, 139, 255, 0.16);
+    border: 1px solid rgba(157, 139, 255, 0.48);
+  }
+  .ld-arr {
+    color: var(--color-sky);
+    font: 600 16px var(--f-mono);
+  }
+
+  /* Sparkline Chart Box */
+  .ld-chart-box {
+    background: rgba(14, 22, 38, 0.72);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 18px 14px;
+  }
+  .ld-chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-bottom: 10px;
+  }
+  .lg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font: 500 11.5px var(--f-mono);
+    color: var(--ink-2);
+  }
+  .lg-line {
+    display: inline-block;
+    width: 16px;
+    height: 3px;
+    border-radius: 2px;
+  }
+  .lg-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+  .lg-sky { background: var(--color-sky); }
+  .lg-violet { background: var(--color-violet); }
+  .ld-spark {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .ld-x-axis {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 8px;
+    font: 500 10.5px var(--f-mono);
+    color: var(--ink-3);
+  }
+  .ax-warn { color: var(--color-warn); }
+
+  /* Footer bar */
+  .ld-foot {
+    padding: 11px 22px;
+    border-top: 1px solid var(--line);
+    background: rgba(5, 8, 15, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+  }
+  .ld-brand {
+    font: 700 12.5px var(--f-ui);
+    color: var(--color-sky);
+    letter-spacing: -0.01em;
+  }
+  .ld-tag {
+    font: 400 11.5px var(--f-ui);
+    color: var(--ink-3);
+  }
+  .ld-cap {
+    margin-top: 10px;
+    text-align: center;
+    font: 400 12.5px/1.5 var(--f-ui);
+    font-style: italic;
+    color: var(--ink-3);
+  }
+
+  @media (max-width: 820px) {
+    .ld-cols-3,
+    .ld-cols-4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .ld-branch {
+      grid-template-columns: 1fr;
+    }
+    .ld-connector svg {
+      transform: rotate(90deg);
+    }
+    .ld-tree-stem {
+      display: none;
+    }
+    .ld-root {
+      margin-bottom: 12px;
+    }
+  }
+  @media (max-width: 520px) {
+    .ld-inner { padding: 18px 16px 16px; }
+    .ld-cols-2,
+    .ld-cols-3,
+    .ld-cols-4 {
+      grid-template-columns: 1fr;
+    }
+    .ld-x-axis {
+      font-size: 9px;
+    }
+    .ld-spine {
+      flex-direction: column;
+    }
+    .ld-arr {
+      transform: rotate(90deg);
+    }
+  }
+</style>

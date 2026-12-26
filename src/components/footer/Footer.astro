@@ -91,8 +91,26 @@ const year = new Date().getFullYear();
         <li><a href="/#infrastructure">Infrastructure</a></li>
         <li><a href="/#campaigns-scheduling">Core Loop</a></li>
         <li><a href="/#ai">AI Intent</a></li>
-        <li><a href="/roadmap">Roadmap</a></li>
-        <li><a href="/pricing">Pricing</a></li>
+        <li><a href="/roadmap/">Roadmap</a></li>
+        <li><a href="/pricing/">Pricing</a></li>
+      </ul>
+    </div>
+    <div class="col" data-reveal data-d="1">
+      <h3>Solutions</h3>
+      <ul>
+        <li><a href="/cold-email-to-meeting-automation/">Cold Email to Meeting</a></li>
+        <li><a href="/sales-engagement-platform/">Sales Engagement</a></li>
+        <li><a href="/email-deliverability-monitoring/">Deliverability</a></li>
+        <li><a href="/automated-meeting-booking/">Meeting Booking</a></li>
+        <li><a href="/cold-email-software-for-agencies/">For Agencies</a></li>
+      </ul>
+    </div>
+    <div class="col" data-reveal data-d="2">
+      <h3>Compare</h3>
+      <ul>
+        <li><a href="/alternatives/instantly/">vs Instantly</a></li>
+        <li><a href="/alternatives/smartlead/">vs Smartlead</a></li>
+        <li><a href="/alternatives/calendly/">vs Calendly</a></li>
       </ul>
     </div>
     <div class="col" data-reveal data-d="2">
@@ -100,17 +118,17 @@ const year = new Date().getFullYear();
       <ul>
         {/* Founding Teams hidden per founder directive */}
         <li><a href="mailto:contact@synclead.io">Contact</a></li>
-        <li><a href="/careers">Careers</a></li>
-        <li><a href="/press">Press Kit</a></li>
+        <li><a href="/careers/">Careers</a></li>
+        <li><a href="/press/">Press Kit</a></li>
       </ul>
     </div>
     <div class="col" data-reveal data-d="3">
       <h3>Legal</h3>
       <ul>
-        <li><a href="/terms">Terms of Service</a></li>
-        <li><a href="/privacy">Privacy Policy</a></li>
-        <li><a href="/acceptable-use">Acceptable Use Policy</a></li>
-        <li><a href="/refund">Refund Policy</a></li>
+        <li><a href="/terms/">Terms of Service</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><a href="/acceptable-use/">Acceptable Use</a></li>
+        <li><a href="/refund/">Refund Policy</a></li>
       </ul>
     </div>
   </div>
@@ -188,8 +206,14 @@ const year = new Date().getFullYear();
   .replay:hover .rbtn svg { transform: rotate(-300deg); }
 
   /* Columns */
-  .cols { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1fr; gap: 56px; padding-top: 64px; padding-bottom: 56px; }
-  .brand > p { font: 400 14.5px/1.7 var(--f-ui); color: var(--ink-2); max-width: 300px; }
+  .cols {
+    display: grid;
+    grid-template-columns: 1.45fr 0.85fr 1.3fr 0.92fr 0.78fr 1.05fr;
+    gap: 32px;
+    padding-top: 64px;
+    padding-bottom: 56px;
+  }
+  .brand > p { font: 400 14px/1.68 var(--f-ui); color: var(--ink-2); max-width: 280px; }
   .socials { display: flex; gap: 12px; }
   .soc {
     width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%;
@@ -199,14 +223,15 @@ const year = new Date().getFullYear();
   .soc:hover { color: var(--ink); border-color: var(--line-2); transform: translateY(-2px); }
   .soc svg { width: 14px; height: 14px; fill: currentColor; }
 
+  .col { min-width: 0; }
   .col h3 { font: 500 10.5px var(--f-mono); letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 18px; }
   .col ul { list-style: none; }
   .col a {
-    display: block; color: var(--ink-2); text-decoration: none; font: 400 14.5px var(--f-ui);
-    padding: 6.5px 0; position: relative; transition: color 0.22s, transform 0.28s var(--ease);
+    display: block; color: var(--ink-2); text-decoration: none; font: 400 13.5px/1.4 var(--f-ui);
+    padding: 6px 0; position: relative; white-space: nowrap; transition: color 0.22s, transform 0.28s var(--ease);
   }
   .col a::after {
-    content: ''; position: absolute; left: 0; bottom: 6px; width: 100%; height: 1px;
+    content: ''; position: absolute; left: 0; bottom: 5px; width: 100%; height: 1px;
     background: var(--color-sky); transform: scaleX(0); transform-origin: left; transition: transform 0.3s var(--ease);
   }
   .col a:hover { color: #fff; transform: translateX(4px); }
@@ -215,7 +240,7 @@ const year = new Date().getFullYear();
   /* Legal Bar */
   .legal-bar {
     display: flex; align-items: center; justify-content: space-between; gap: 14px 30px; flex-wrap: wrap;
-    border-top: 1px solid var(--line); padding: 26px 0 34px; font: 400 12.5px/1.6 var(--f-ui); color: var(--ink-3);
+    border-top: 1px solid var(--line); padding-top: 26px; padding-bottom: 34px; font: 400 12.5px/1.6 var(--f-ui); color: var(--ink-3);
   }
   .legal-bar a { color: var(--ink-2); text-decoration: none; }
   .legal-bar a:hover { color: var(--color-sky); }
@@ -223,9 +248,18 @@ const year = new Date().getFullYear();
   .status { display: inline-flex; align-items: center; gap: 9px; font: 500 10.5px var(--f-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-2); }
   .status .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--color-ok); animation: beat 2.6s ease infinite; }
 
-  @media (max-width: 880px) { .cols { grid-template-columns: 1fr 1fr; gap: 40px; } .brand { grid-column: 1 / -1; } }
+  @media (max-width: 1120px) {
+    .cols { grid-template-columns: 1.35fr 0.85fr 1.35fr 0.9fr 0.78fr 1fr; gap: 22px; }
+    .col a { font-size: 13px; }
+  }
+  @media (max-width: 980px) {
+    .cols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 28px; }
+    .brand { grid-column: 1 / -1; }
+    .col a { white-space: normal; font-size: 14px; }
+  }
   @media (max-width: 720px) { .deck { height: 250px; } .slogan-wrap { bottom: 44px; } .replay { right: 14px; bottom: 14px; } .rlab { display: none; } }
-  @media (max-width: 560px) { .cols { grid-template-columns: 1fr; } .legal-bar { flex-direction: column; align-items: flex-start; } }
+  @media (max-width: 640px) { .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; } }
+  @media (max-width: 460px) { .cols { grid-template-columns: 1fr; } .legal-bar { flex-direction: column; align-items: flex-start; } }
 </style>
 
 <script>

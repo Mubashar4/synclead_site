@@ -1,0 +1,757 @@
+---
+/**
+ * GuideLayout.astro — Shared layout for SEO comparison, pillar, and solution pages.
+ * Renders Dark Cinema hero, auto-synced BreadcrumbList JSON-LD, sticky TOC with scroll-spy,
+ * scoped prose typography, related-pages strip, SoftwareApplication/ItemList JSON-LD, and CTASection.
+ */
+import PageLayout from '@/layouts/PageLayout.astro';
+import CTASection from '@/components/sections/CTASection.astro';
+
+export interface BreadcrumbItem {
+  label: string;
+  href: string;
+}
+
+export interface TocItem {
+  id: string;
+  label: string;
+}
+
+export interface RelatedPage {
+  href: string;
+  label: string;
+  desc: string;
+  tag: string;
+}
+
+export interface ItemListEntry {
+  name: string;
+  description?: string;
+  url?: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  slug: string;
+  eyebrow: string;
+  h1: string;
+  h1Accent?: string;
+  lead: string;
+  badgeTone?: 'sky' | 'violet';
+  statusNote?: string;
+  breadcrumbs: BreadcrumbItem[];
+  toc: TocItem[];
+  relatedPages: RelatedPage[];
+  softwareDescription: string;
+  includeOffers?: boolean;
+  itemList?: ItemListEntry[];
+  itemListName?: string;
+}
+
+const {
+  title,
+  description,
+  slug,
+  eyebrow,
+  h1,
+  h1Accent,
+  lead,
+  badgeTone = 'sky',
+  statusNote,
+  breadcrumbs,
+  toc,
+  relatedPages,
+  softwareDescription,
+  includeOffers = true,
+  itemList,
+  itemListName,
+} = Astro.props;
+
+const canonicalUrl = new URL(slug.endsWith('/') ? slug : `${slug}/`, Astro.site).href;
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: breadcrumbs.map((b, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: b.label,
+    item: new URL(b.href, Astro.site).href,
+  })),
+};
+
+const softwareSchema: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  '@id': 'https://synclead.io/#software',
+  name: 'SyncLead',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'All (Web Browser / Cloud Platform)',
+  description: softwareDescription,
+  url: canonicalUrl,
+  publisher: { '@id': 'https://synclead.io/#organization' },
+};
+
+if (includeOffers) {
+  softwareSchema.offers = [
+    {
+      '@type': 'Offer',
+      name: 'Pro Plan',
+      price: '149.00',
+      priceCurrency: 'USD',
+      billingDuration: 'P1M',
+      availability: 'https://schema.org/InStock',
+      url: 'https://synclead.io/pricing/',
+    },
+    {
+      '@type': 'Offer',
+      name: 'Scale Plan',
+      price: '399.00',
+      priceCurrency: 'USD',
+      billingDuration: 'P1M',
+      availability: 'https://schema.org/InStock',
+      url: 'https://synclead.io/pricing/',
+    },
+  ];
+}
+
+const itemListSchema = itemList && itemList.length > 0
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: itemListName || h1,
+      itemListElement: itemList.map((entry, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: entry.name,
+        ...(entry.description ? { description: entry.description } : {}),
+        ...(entry.url ? { url: entry.url } : {}),
+      })),
+    }
+  : null;
+---
+
+<PageLayout
+  title={title}
+  description={description}
+  includeDefaultSoftwareSchema={false}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(softwareSchema)} />
+    {itemListSchema && (
+      <script type="application/ld+json" set:html={JSON.stringify(itemListSchema)} />
+    )}
+  </Fragment>
+
+  <!-- Hero -->
+  <section class={`guide-hero tone-${badgeTone}`}>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          {breadcrumbs.map((crumb, idx) => (
+            <li>
+              {idx < breadcrumbs.length - 1 ? (
+                <a href={crumb.href}>{crumb.label}</a>
+              ) : (
+                <span aria-current="page">{crumb.label}</span>
+              )}
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      <div class="hero-inner" data-reveal>
+        <div class={`hero-badge badge-${badgeTone}`}>
+          <span class="b-dot" aria-hidden="true"></span>
+          <span>{eyebrow}</span>
+        </div>
+
+        <h1 class="guide-h1">
+          {h1}
+          {h1Accent && <em> {h1Accent}</em>}
+        </h1>
+
+        <p class="guide-lead">{lead}</p>
+
+        <div class="hero-ctas">
+          <a
+            class="btn btn-white btn-lg"
+            href="https://app.synclead.io/signup"
+            target="_blank"
+            rel="noopener"
+          >
+            Get Started
+          </a>
+          <a
+            class="btn btn-ghost btn-lg"
+            href="mailto:contact@synclead.io?subject=Architecture%20Consultation"
+          >
+            Book Architecture Call
+          </a>
+        </div>
+
+        {statusNote && (
+          <p class="hero-status-note">{statusNote}</p>
+        )}
+
+        {toc.length > 0 && (
+          <div class="quick-pills" aria-label="Jump to section">
+            {toc.slice(0, 5).map((item) => (
+              <a class="q-pill" href={`#${item.id}`}>{item.label} ↓</a>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- Body: Sticky TOC + Structured Prose -->
+  <section class="guide-body seam">
+    <div class="container guide-grid">
+      <aside class="toc-aside" aria-label="On this page">
+        <div class="toc-sticky">
+          <p class="toc-title">On this page</p>
+          <ul class="toc-list">
+            {toc.map((item) => (
+              <li><a href={`#${item.id}`} data-toc-link={item.id}>{item.label}</a></li>
+            ))}
+          </ul>
+          <div class="toc-cta">
+            <p class="toc-cta-label">Ready to test the loop?</p>
+            <a
+              class="btn btn-white btn-sm toc-btn"
+              href="https://app.synclead.io/signup"
+              target="_blank"
+              rel="noopener"
+            >
+              Get Started
+            </a>
+            <a class="toc-alt" href="/pricing/">View pricing →</a>
+          </div>
+        </div>
+      </aside>
+
+      <div class="guide-content">
+        <details class="toc-mobile">
+          <summary>On this page</summary>
+          <ul>
+            {toc.map((item) => (
+              <li><a href={`#${item.id}`}>{item.label}</a></li>
+            ))}
+          </ul>
+        </details>
+
+        <article class="guide-prose">
+          <slot />
+        </article>
+
+        {relatedPages.length > 0 && (
+          <section class="related-sec" aria-label="Related guides and comparisons" data-reveal>
+            <p class="related-eyebrow">Keep Exploring</p>
+            <h2 class="related-heading">Related guides &amp; comparisons</h2>
+            <div class="related-grid">
+              {relatedPages.map((p) => (
+                <a class="related-card" href={p.href}>
+                  <span class="r-tag">{p.tag}</span>
+                  <strong class="r-title">{p.label}</strong>
+                  <span class="r-desc">{p.desc}</span>
+                  <span class="r-go">Read guide →</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</PageLayout>
+
+<style>
+  /* Hero */
+  .guide-hero {
+    position: relative;
+    padding-top: clamp(114px, 14vh, 148px);
+    padding-bottom: clamp(56px, 7vh, 80px);
+    background: var(--bg-0);
+    overflow: hidden;
+  }
+  .guide-hero::before {
+    content: '';
+    position: absolute;
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 960px;
+    height: 480px;
+    pointer-events: none;
+  }
+  .guide-hero.tone-sky::before {
+    background: radial-gradient(circle, rgba(65, 200, 255, 0.1), transparent 70%);
+  }
+  .guide-hero.tone-violet::before {
+    background: radial-gradient(circle, rgba(157, 139, 255, 0.12), rgba(65, 200, 255, 0.04), transparent 70%);
+  }
+
+  .breadcrumbs {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 24px;
+  }
+  .breadcrumbs ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font: 500 11.5px var(--f-mono);
+    color: var(--ink-3);
+  }
+  .breadcrumbs li + li::before {
+    content: '/';
+    margin-right: 8px;
+    color: rgba(151, 166, 199, 0.35);
+  }
+  .breadcrumbs a {
+    color: var(--ink-2);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .breadcrumbs a:hover {
+    color: var(--color-sky);
+  }
+  .breadcrumbs span[aria-current='page'] {
+    color: var(--ink);
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 880px;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font: 600 10px var(--f-mono);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+  .badge-sky {
+    color: var(--color-sky);
+    background: rgba(65, 200, 255, 0.08);
+    border: 1px solid rgba(65, 200, 255, 0.28);
+  }
+  .badge-violet {
+    color: var(--color-violet-2);
+    background: rgba(157, 139, 255, 0.11);
+    border: 1px solid rgba(157, 139, 255, 0.32);
+  }
+  .b-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 8px currentColor;
+  }
+
+  .guide-h1 {
+    margin: 0;
+    font: 700 clamp(32px, 4.6vw, 54px)/1.1 var(--f-ui);
+    color: #fff;
+    letter-spacing: -0.028em;
+  }
+  .guide-h1 em {
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--color-sky);
+  }
+  .guide-lead {
+    margin: 20px 0 0;
+    font: 400 clamp(16px, 1.8vw, 18.5px)/1.65 var(--f-ui);
+    color: var(--ink-2);
+    max-width: 760px;
+  }
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .hero-status-note {
+    margin: 16px 0 0;
+    font: 400 12.5px/1.55 var(--f-ui);
+    color: var(--ink-3);
+    max-width: 680px;
+  }
+  .quick-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 28px;
+  }
+  .q-pill {
+    font: 500 11.5px var(--f-mono);
+    color: var(--ink-2);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    padding: 6px 13px;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+  .q-pill:hover {
+    color: #fff;
+    border-color: rgba(65, 200, 255, 0.42);
+    background: rgba(65, 200, 255, 0.08);
+  }
+
+  /* Two-column Reading Layout */
+  .guide-body {
+    background: #060a14;
+    padding: clamp(52px, 6vw, 84px) 0 clamp(68px, 8vw, 108px);
+  }
+  .guide-grid {
+    display: grid;
+    grid-template-columns: 232px minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
+  }
+  .toc-aside {
+    position: sticky;
+    top: 100px;
+  }
+  .toc-sticky {
+    padding-right: 12px;
+    border-right: 1px solid var(--line);
+  }
+  .toc-title {
+    margin: 0 0 12px;
+    font: 600 10px var(--f-mono);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .toc-list a {
+    display: block;
+    padding: 6px 0 6px 12px;
+    border-left: 2px solid transparent;
+    font: 400 13px/1.4 var(--f-ui);
+    color: var(--ink-3);
+    text-decoration: none;
+    transition: color 0.18s, border-color 0.18s;
+  }
+  .toc-list a:hover,
+  .toc-list a.active {
+    color: var(--ink);
+    border-left-color: var(--color-sky);
+  }
+  .toc-cta {
+    margin-top: 26px;
+    padding: 16px;
+    border-radius: 14px;
+    background: rgba(14, 22, 38, 0.72);
+    border: 1px solid var(--line);
+  }
+  .toc-cta-label {
+    margin: 0 0 10px;
+    font: 600 12.5px/1.35 var(--f-ui);
+    color: var(--ink);
+  }
+  .toc-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .toc-alt {
+    display: inline-block;
+    margin-top: 9px;
+    font: 500 11.5px var(--f-mono);
+    color: var(--color-sky);
+    text-decoration: none;
+  }
+  .toc-alt:hover {
+    text-decoration: underline;
+  }
+
+  .toc-mobile {
+    display: none;
+    margin-bottom: 28px;
+    background: rgba(10, 15, 29, 0.85);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 16px;
+  }
+  .toc-mobile summary {
+    cursor: pointer;
+    font: 600 11.5px var(--f-mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-sky);
+  }
+  .toc-mobile ul {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .toc-mobile a {
+    color: var(--ink-2);
+    font: 400 13.5px/1.4 var(--f-ui);
+    text-decoration: none;
+  }
+
+  /* Guide Prose Styling */
+  .guide-prose {
+    min-width: 0;
+  }
+  .guide-prose :global(h2) {
+    font: 700 clamp(24px, 3vw, 32px)/1.2 var(--f-ui);
+    color: #fff;
+    letter-spacing: -0.022em;
+    margin: 52px 0 16px;
+    padding-top: 10px;
+    scroll-margin-top: 104px;
+  }
+  .guide-prose :global(h2:first-child) {
+    margin-top: 0;
+    padding-top: 0;
+  }
+  .guide-prose :global(h3) {
+    font: 600 clamp(18px, 2vw, 21px)/1.3 var(--f-ui);
+    color: var(--ink);
+    letter-spacing: -0.012em;
+    margin: 30px 0 10px;
+    scroll-margin-top: 104px;
+  }
+  .guide-prose :global(p) {
+    font: 400 15.5px/1.75 var(--f-ui);
+    color: var(--ink-2);
+    margin: 0 0 16px;
+    max-width: 78ch;
+  }
+  .guide-prose :global(p strong) {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .guide-prose :global(a:not(.btn):not(.related-card):not(.q-pill)) {
+    color: var(--color-sky);
+    text-decoration: underline;
+    text-decoration-color: rgba(65, 200, 255, 0.36);
+    text-underline-offset: 3px;
+    transition: color 0.18s, text-decoration-color 0.18s;
+  }
+  .guide-prose :global(a:not(.btn):not(.related-card):not(.q-pill):hover) {
+    color: var(--color-sky-2);
+    text-decoration-color: var(--color-sky-2);
+  }
+  .guide-prose :global(ul:not(.ck-grid):not(.ld-grid):not(.ld-targets)) {
+    margin: 0 0 22px;
+    padding-left: 20px;
+    max-width: 76ch;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .guide-prose :global(ul:not(.ck-grid):not(.ld-grid):not(.ld-targets) li) {
+    font: 400 15px/1.68 var(--f-ui);
+    color: var(--ink-2);
+  }
+  .guide-prose :global(ul:not(.ck-grid):not(.ld-grid):not(.ld-targets) li strong) {
+    color: var(--ink);
+  }
+  .guide-prose :global(.callout) {
+    margin: 24px 0;
+    padding: 18px 20px;
+    border-radius: 14px;
+    background: rgba(14, 22, 38, 0.78);
+    border: 1px solid rgba(65, 200, 255, 0.28);
+    border-left: 3px solid var(--color-sky);
+  }
+  .guide-prose :global(.callout.callout-violet) {
+    border-color: rgba(157, 139, 255, 0.32);
+    border-left-color: var(--color-violet);
+  }
+  .guide-prose :global(.callout.callout-warn) {
+    border-color: rgba(245, 183, 78, 0.3);
+    border-left-color: var(--color-warn);
+  }
+  .guide-prose :global(.callout p:last-child) {
+    margin-bottom: 0;
+  }
+  .guide-prose :global(.inline-status) {
+    display: inline-flex;
+    align-items: center;
+    font: 600 9.5px var(--f-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 999px;
+    vertical-align: middle;
+    margin-left: 4px;
+    color: var(--color-warn);
+    background: rgba(245, 183, 78, 0.11);
+    border: 1px solid rgba(245, 183, 78, 0.3);
+    white-space: nowrap;
+  }
+  .guide-prose :global(.split-cards) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 22px 0 28px;
+  }
+  .guide-prose :global(.split-card) {
+    padding: 22px;
+    border-radius: 16px;
+    background: rgba(10, 15, 29, 0.85);
+    border: 1px solid var(--line);
+  }
+  .guide-prose :global(.split-card.sc-sky) {
+    border-color: rgba(65, 200, 255, 0.34);
+  }
+  .guide-prose :global(.split-card h3) {
+    margin: 0 0 10px;
+    font-size: 17px;
+    color: #fff;
+  }
+  .guide-prose :global(.split-card p:last-child) {
+    margin-bottom: 0;
+  }
+
+  /* Related Pages */
+  .related-sec {
+    margin-top: 64px;
+    padding-top: 44px;
+    border-top: 1px solid var(--line);
+  }
+  .related-eyebrow {
+    font: 600 10.5px var(--f-mono);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-violet-2);
+    margin: 0 0 8px;
+  }
+  .related-heading {
+    font: 700 clamp(22px, 2.8vw, 28px)/1.2 var(--f-ui);
+    color: #fff;
+    letter-spacing: -0.02em;
+    margin: 0 0 22px;
+  }
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .related-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px;
+    border-radius: 14px;
+    background: rgba(10, 15, 29, 0.78);
+    border: 1px solid var(--line);
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.2s, background 0.2s;
+  }
+  .related-card:hover {
+    border-color: rgba(65, 200, 255, 0.38);
+    background: rgba(14, 22, 38, 0.92);
+    transform: translateY(-2px);
+  }
+  .r-tag {
+    font: 600 9.5px var(--f-mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-sky);
+  }
+  .r-title {
+    font: 600 15px/1.35 var(--f-ui);
+    color: #fff;
+  }
+  .r-desc {
+    font: 400 13px/1.5 var(--f-ui);
+    color: var(--ink-2);
+    flex: 1;
+  }
+  .r-go {
+    margin-top: 6px;
+    font: 500 12px var(--f-mono);
+    color: var(--color-sky);
+  }
+
+  @media (max-width: 1080px) {
+    .guide-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+    .toc-aside {
+      display: none;
+    }
+    .toc-mobile {
+      display: block;
+    }
+    .related-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 680px) {
+    .guide-prose :global(.split-cards),
+    .related-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero-ctas .btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>
+
+<script>
+  (() => {
+    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
+    if (!links.length) return;
+    const targets = links
+      .map((a) => document.getElementById(a.dataset.tocLink || ''))
+      .filter((el): el is HTMLElement => Boolean(el));
+    if (!targets.length) return;
+
+    const setActive = (id: string) => {
+      for (const a of links) {
+        a.classList.toggle('active', a.dataset.tocLink === id);
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]?.target.id) {
+          setActive(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-100px 0px -65% 0px', threshold: 0 }
+    );
+
+    targets.forEach((t) => observer.observe(t));
+    setActive(targets[0].id);
+  })();
+</script>
