@@ -1,0 +1,97 @@
+---
+import GuideLayout from '@/layouts/GuideLayout.astro';
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Integrations', href: '/integrations/' },
+  { label: 'Google Calendar Integration', href: '/integrations/google-calendar/' },
+];
+const toc = [
+  { id: 'integration-at-a-glance', label: 'Integration at a glance' },
+  { id: 'what-the-google-calendar-integration-does', label: 'What the Google Calendar integration does' },
+  { id: 'what-syncs-and-in-which-direction', label: 'What syncs, and in which direction' },
+  { id: 'how-setup-works', label: 'How setup works' },
+  { id: 'permissions-review', label: 'Permissions review' },
+  { id: 'the-reply-to-meeting-workflow-with-google-calendar', label: 'The reply-to-meeting workflow with Google Calendar' },
+  { id: 'honest-limits-and-what-does-not-sync', label: 'Honest limits and what does not sync' },
+  { id: 'disconnecting-and-revoking-access', label: 'Disconnecting and revoking access' },
+  { id: 'frequently-asked-questions', label: 'Frequently asked questions' },
+  { id: 'related-pages', label: 'Related pages' }
+];
+const relatedPages = [
+  { href: '/cold-email-to-meeting-automation/', label: 'Cold Email to Meeting Automation', desc: 'The full reply-to-booked-meeting loop in one engine.', tag: 'Guide' },{ href: '/alternatives/', label: 'Alternatives Guide', desc: 'Compare SyncLead with the tools teams switch from.', tag: 'Alternatives' },{ href: '/integrations/', label: 'Integrations Guide', desc: 'Mailbox, calendar, CRM and meeting tools connected over OAuth.', tag: 'Integrations' }
+];
+---
+<GuideLayout
+  title='Google Calendar Integration for Cold Email Booking | SyncLead'
+  description='Connect Google Calendar to SyncLead for two-way sync, busy blocking, round-robin pooled availability, booking window and minimum notice controls, and timezone-safe scheduling.'
+  slug="/integrations/google-calendar/"
+  eyebrow="Integrations"
+  h1='Google Calendar Integration: Book Cold Email Meetings Into Real Availability'
+  lead="A booking link is only useful if the times it shows are times the host can actually meet. The SyncLead Google Calendar integration connects each host's Google Calendar to SyncLead so booking pages show real availability, confirmed meetings land on the calendar with conferencing d"
+  breadcrumbs={breadcrumbs}
+  toc={toc}
+  relatedPages={relatedPages}
+  softwareDescription="SyncLead connects cold email outreach, AI reply intent, meeting booking and no-show recovery in one engine."
+  includeOffers={false}
+>
+<p>A booking link is only useful if the times it shows are times the host can actually meet. The SyncLead Google Calendar integration connects each host&#x27;s Google Calendar to SyncLead so booking pages show real availability, confirmed meetings land on the calendar with conferencing details, busy time stays protected, and reschedules or cancellations update everywhere at once. Cold email replies become meetings without double-bookings, manual invitations, or timezone confusion.</p>
+<p>Disconnected scheduling creates quiet damage: a link that ignores a customer call already on the calendar, two prospects booking the same slot, or a timezone mix-up that wastes the meeting. SyncLead treats calendar availability as part of the outreach workflow, so the slot a prospect picks genuinely exists. Start with the <a href="/integrations/">integrations guide</a> and <a href="/automated-meeting-booking/">automated meeting booking</a> for the wider picture.</p>
+<p>*Caption: The SyncLead booking flow, from an interested reply to a confirmed meeting on the host calendar.*</p>
+<h2 id="integration-at-a-glance">Integration at a glance</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Capability</th><th scope="col">How it works with Google Calendar</th></tr></thead><tbody><tr><th scope="row">Authorization</th><td>Google OAuth sign-in per host, no password stored</td></tr><tr><th scope="row">Sync model</th><td>Two-way sync between SyncLead bookings and Google Calendar</td></tr><tr><th scope="row">Busy blocking</th><td>Existing calendar events block bookable time automatically</td></tr><tr><th scope="row">Team booking</th><td>Round-robin pooled availability across connected hosts</td></tr><tr><th scope="row">Booking controls</th><td>Booking window and minimum notice set per event type</td></tr><tr><th scope="row">Changes</th><td>Reschedule and cancel update the calendar event immediately</td></tr><tr><th scope="row">Timezones</th><td>Prospects see slots in their own timezone, hosts in theirs</td></tr><tr><th scope="row">Revocation</th><td>Disconnect in SyncLead or revoke access in Google at any time</td></tr></tbody></table></div>
+<h2 id="what-the-google-calendar-integration-does">What the Google Calendar integration does</h2>
+<p>The integration connects a host&#x27;s Google Calendar to their SyncLead booking pages through Google&#x27;s own authorization flow. The host signs in with Google, reviews the permissions on screen, and approves access. SyncLead never asks for or stores a Google password. Access runs through OAuth tokens scoped to the calendar permissions shown during authorization, and the host, or a Google Workspace admin, can revoke that access at any time.</p>
+<p>Once connected, sync runs in both directions. SyncLead reads the host&#x27;s calendar to know which times are already taken: existing meetings, focus blocks, travel, and personal events marked busy all remove that time from what booking pages show. A confirmed SyncLead booking writes an event onto the host&#x27;s Google Calendar with the prospect&#x27;s name, booking answers, and conferencing link, and later changes update that same event. The calendar the host already lives in stays the single source of truth.</p>
+<p>Busy blocking makes shown slots trustworthy. The connection subtracts real calendar commitments from the host&#x27;s working hours, so a customer call or vacation added directly in Google Calendar blocks that booking time automatically.</p>
+<p>Team booking builds on the same foundation. With round-robin pooled availability, several hosts connect their calendars to one booking page, and SyncLead shows the combined availability of the pool. When a prospect picks a slot, the meeting is assigned to an available host in rotation, balancing booked meetings across the team.</p>
+<p>Booking controls shape how far ahead and how soon prospects can book. The booking window sets how many days into the future slots are shown, minimum notice sets how much warning a host needs, and buffer time can separate meetings. Controls live per event type, so different meeting types follow different rules.</p>
+<p>Timezone handling runs through every step: prospects see slots and confirmations in their local time, and the host&#x27;s event sits at the correct moment in the host&#x27;s timezone.</p>
+<h2 id="what-syncs-and-in-which-direction">What syncs, and in which direction</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Data</th><th scope="col">Direction</th><th scope="col">When it moves</th></tr></thead><tbody><tr><th scope="row">Busy time from existing events</th><td>Google Calendar to SyncLead</td><td>Continuously, so shown slots stay accurate</td></tr><tr><th scope="row">Working hours and event type rules</th><td>Set in SyncLead</td><td>Applied whenever availability is calculated</td></tr><tr><th scope="row">Confirmed booking with answers and conferencing link</th><td>SyncLead to Google Calendar</td><td>At the moment a prospect confirms a slot</td></tr><tr><th scope="row">Round-robin host assignment</th><td>Decided in SyncLead, written to the assigned host calendar</td><td>At booking time, from pooled availability</td></tr><tr><th scope="row">Reschedule to a new time</th><td>SyncLead to Google Calendar and the prospect</td><td>Immediately, moving the existing event</td></tr><tr><th scope="row">Cancellation</th><td>SyncLead to Google Calendar and the prospect</td><td>Immediately, removing the event and freeing the slot</td></tr><tr><th scope="row">Reminder schedule</th><td>Managed in SyncLead</td><td>Sent ahead of the meeting to reduce no-shows</td></tr><tr><th scope="row">No-show and recovery outcome</th><td>Recorded in SyncLead</td><td>When attendance is marked or a rebooking lands</td></tr></tbody></table></div>
+<p>Availability flows from Google Calendar into SyncLead continuously, so a meeting added this morning blocks booking time this afternoon.</p>
+<p>Bookings flow back the other way as calendar events carrying the prospect&#x27;s details, answers, and conferencing link, whether Google Meet through the <a href="/integrations/google-workspace/">Google Workspace integration</a> or a link from <a href="/integrations/microsoft-teams/">Microsoft Teams</a> or <a href="/integrations/zoom/">Zoom</a>. Rescheduling moves the event; cancelling removes it and frees the slot.</p>
+<h2 id="how-setup-works">How setup works</h2>
+<p>Setup is per host, and each host authorizes their own calendar.</p>
+<ol><li>Open Integrations in your SyncLead workspace and choose Google Calendar.</li><li>Sign in with the Google account whose calendar should receive bookings. Google handles the sign-in on its own screens, and SyncLead never sees or stores the account password.</li><li>Review the permissions Google lists before you approve. The screen shows exactly what calendar access the connection requests, such as reading busy time and creating booking events.</li><li>Approve access and return to SyncLead. Choose which calendars count for busy blocking, so work commitments block time while a shared calendar you only monitor does not.</li><li>Set working hours, event types, booking window, minimum notice, and buffer time. For team pages, add the other hosts to the round-robin pool and confirm each host has connected their own calendar.</li><li>Open your booking page as a prospect would, book a test meeting in a free slot, and confirm the event appears on your Google Calendar with the right time and conferencing link. Then reschedule the test booking and cancel it, confirming the calendar follows each change.</li><li>Share the booking link in sequences and signatures once the test booking, reschedule, and cancellation all behave as expected.</li></ol>
+<p>Google&#x27;s own documentation explains the calendar concepts behind this setup. The <a href="https://support.google.com/calendar/answer/37082">Google Calendar help guide to sharing and visibility</a> covers how calendar access and event visibility work, and the <a href="https://developers.google.com/calendar/api/guides/overview">Google Calendar API documentation</a> describes how connected applications read availability and manage events.</p>
+<h2 id="permissions-review">Permissions review</h2>
+<p>Before a host approves access, the Google permission screen deserves a careful read. Google lists each capability the connection requests in plain language, and nothing is granted until the host approves. Access is scoped to that host&#x27;s calendar, so connecting one rep does not expose the calendars of the whole team, and each host decides for themselves.</p>
+<p>Admins keep control as well. A Google Workspace admin can review third-party access for the domain, restrict which apps users may authorize, and revoke SyncLead&#x27;s access for a user or for the domain at any time. Event details also respect Google Calendar visibility settings, so a host who marks personal events as private blocks the time without sharing event titles.</p>
+<h2 id="the-reply-to-meeting-workflow-with-google-calendar">The reply-to-meeting workflow with Google Calendar</h2>
+<p>Consider a typical sequence sent through connected mailboxes. A prospect replies with interest, SyncLead classifies the intent and stops the remaining sequence steps, and the booking link goes into the conversation with her details already filled in. She opens the page and sees slots in her own timezone, drawn from the pooled availability of the team, inside the booking window, and respecting minimum notice. She picks a time, answers two short questions, and confirms.</p>
+<p>Round-robin assignment selects an available host, the event lands on that host&#x27;s calendar with her answers and conferencing link, and reminders go out ahead of the call. Rescheduling moves the event; a cancellation or missed meeting frees the slot and triggers the recovery flow.</p>
+<p>This is where <a href="/cold-email-to-meeting-automation/">cold email to meeting automation</a> earns its name. Sending, reply capture, and booking are one workflow inside the wider <a href="/sales-engagement-platform/">sales engagement platform</a>, and the calendar connection guarantees that the meeting at the end of the workflow is real. Deliverability still matters underneath, which is why <a href="/email-deliverability-monitoring/">email deliverability monitoring</a> watches the sending side while the calendar side protects the booked time.</p>
+<figure><img src="/images/pages/booking-event-types.webp" alt="SyncLead booking event types with working hours, booking window, and minimum notice controls" loading="lazy" /><figcaption>SyncLead booking event types with working hours, booking window, and minimum notice controls</figcaption></figure>
+<p>*Caption: Booking event types in SyncLead, where working hours, booking window, and minimum notice are set per meeting type.*</p>
+<h2 id="honest-limits-and-what-does-not-sync">Honest limits and what does not sync</h2>
+<p>A few boundaries are worth stating plainly. The integration reads the calendars each host selects for busy blocking; a commitment on a calendar nobody connected, such as a separate personal calendar, will not block booking time until that calendar is included. Events marked as free in Google Calendar do not block slots, by design, so hosts should mark real commitments as busy. SyncLead manages the booking events it creates, and it does not rewrite unrelated events already on the calendar.</p>
+<p>Round-robin balances meetings across the pool, but routing by expertise needs routing rules configured on the booking page. A meeting agreed verbally and never added to Google Calendar cannot block a slot, and a disconnected host&#x27;s availability leaves the pool.</p>
+<h2 id="disconnecting-and-revoking-access">Disconnecting and revoking access</h2>
+<p>Disconnecting is simple and reversible. Inside SyncLead, open the connected calendar and choose disconnect; the host&#x27;s availability stops being shown, and new bookings no longer write to that calendar. Team pages should confirm remaining pool coverage first so prospects still see enough slots.</p>
+<p>You can also revoke access from the Google side. A host can remove third-party access in their Google Account settings, and a Google Workspace admin can revoke access for users across the domain. Revoking in Google ends the connection even if the calendar still appears in SyncLead, and reconnecting later means running the same OAuth authorization again.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3>Does SyncLead store my Google password?</h3>
+<p>No. Each host connects through Google OAuth authorization on Google&#x27;s own sign-in screens. SyncLead receives scoped access tokens, never the password, and access can be revoked in Google at any time.</p>
+<h3>How does busy blocking work?</h3>
+<p>SyncLead reads the calendars you select and removes busy time from the slots your booking page shows. Meetings, focus blocks, and all-day events marked busy all protect that time automatically.</p>
+<h3>What is round-robin pooled availability?</h3>
+<p>Several hosts connect their calendars to one booking page, prospects see the combined availability, and each confirmed meeting is assigned to an available host in rotation, balancing meetings across the team.</p>
+<h3>Can I control how soon or how far ahead prospects book?</h3>
+<p>Yes. Each event type has a booking window for how far into the future slots appear and a minimum notice period for how much warning you need, plus optional buffer time between meetings.</p>
+<h3>What happens when a prospect reschedules or cancels?</h3>
+<p>The Google Calendar event moves or is removed immediately, the prospect receives updated confirmation details, and freed time returns to the available pool for other bookings.</p>
+<h2 id="related-pages">Related pages</h2>
+<ul><li><a href="/integrations/">Integrations guide</a></li><li><a href="/integrations/google-workspace/">Google Workspace integration</a></li><li><a href="/integrations/hubspot/">HubSpot integration</a></li><li><a href="/integrations/microsoft-365/">Microsoft 365 integration</a></li><li><a href="/integrations/microsoft-teams/">Microsoft Teams integration</a></li><li><a href="/integrations/zoom/">Zoom integration</a></li><li><a href="/cold-email-to-meeting-automation/">Cold email to meeting automation</a></li><li><a href="/automated-meeting-booking/">Automated meeting booking</a></li><li><a href="/email-deliverability-monitoring/">Email deliverability monitoring</a></li><li><a href="/sales-engagement-platform/">Sales engagement platform</a></li><li><a href="/cold-email-software-for-agencies/">Cold email software for agencies</a></li></ul>
+<h2 id="seo-metadata">SEO metadata</h2>
+<ul><li>Title: Google Calendar Integration for Cold Email Booking | SyncLead</li><li>Meta description: Connect Google Calendar to SyncLead for two-way sync, busy blocking, round-robin pooled availability, booking window and minimum notice controls, and timezone-safe scheduling.</li><li>Canonical: https://synclead.io/integrations/google-calendar/</li><li>Schema: WebPage, SoftwareApplication, BreadcrumbList, FAQPage</li></ul>
+</GuideLayout>
+<style>
+  .table-wrap { overflow-x: auto; margin: 22px 0 28px; }
+  .table-wrap table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .table-wrap th, .table-wrap td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; color: var(--ink-2); }
+  .table-wrap thead th { color: #fff; background: rgba(14,22,38,.9); }
+  figure { margin: 26px 0; }
+  figure img { width: 100%; border-radius: 14px; border: 1px solid var(--line); }
+  figcaption { margin-top: 8px; font-size: 12.5px; color: var(--ink-3); text-align: center; }
+  ol { margin: 0 0 22px; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; color: var(--ink-2); font-size: 15px; line-height: 1.68; }
+</style>

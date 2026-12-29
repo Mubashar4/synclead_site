@@ -1,0 +1,94 @@
+---
+import GuideLayout from '@/layouts/GuideLayout.astro';
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Integrations', href: '/integrations/' },
+  { label: 'Integrations Guide', href: '/integrations/' },
+];
+const toc = [
+  { id: 'mailbox-integrations', label: 'Mailbox integrations' },
+  { id: 'calendar-integrations', label: 'Calendar integrations' },
+  { id: 'crm-integration', label: 'CRM integration' },
+  { id: 'meeting-integrations', label: 'Meeting integrations' },
+  { id: 'how-the-connections-work-together', label: 'How the connections work together' },
+  { id: 'security-and-access', label: 'Security and access' },
+  { id: 'decision-table-connect-in-this-order', label: 'Decision table: connect in this order' },
+  { id: 'how-to-choose-your-connection-set', label: 'How to choose your connection set' },
+  { id: 'what-good-integration-state-looks-like', label: 'What good integration state looks like' },
+  { id: 'frequently-asked-questions', label: 'Frequently asked questions' }
+];
+const relatedPages = [
+  { href: '/cold-email-to-meeting-automation/', label: 'Cold Email to Meeting Automation', desc: 'The full reply-to-booked-meeting loop in one engine.', tag: 'Guide' },{ href: '/alternatives/', label: 'Alternatives Guide', desc: 'Compare SyncLead with the tools teams switch from.', tag: 'Alternatives' },{ href: '/integrations/', label: 'Integrations Guide', desc: 'Mailbox, calendar, CRM and meeting tools connected over OAuth.', tag: 'Integrations' }
+];
+---
+<GuideLayout
+  title='SyncLead Integrations: Google, Microsoft, HubSpot, Zoom | SyncLead'
+  description='Connect Google Workspace, Microsoft 365, Google Calendar, Microsoft Teams, HubSpot, and Zoom to SyncLead for cold email, booking, and CRM sync in one state.'
+  slug="/integrations/"
+  eyebrow="Integrations"
+  h1='SyncLead Integrations: Mailboxes, Calendars, CRM, and Meetings'
+  lead='Outbound only works when the tools around it agree on state. A mailbox that sends, a calendar that blocks busy time, a CRM that records the meeting, and a video link that appears in the invite all have to describe the same prospect at the same moment. When they drift apart, reps '
+  breadcrumbs={breadcrumbs}
+  toc={toc}
+  relatedPages={relatedPages}
+  softwareDescription="SyncLead connects cold email outreach, AI reply intent, meeting booking and no-show recovery in one engine."
+  includeOffers={false}
+>
+<p>Outbound only works when the tools around it agree on state. A mailbox that sends, a calendar that blocks busy time, a CRM that records the meeting, and a video link that appears in the invite all have to describe the same prospect at the same moment. When they drift apart, reps double-book, sequences keep sending after a meeting is set, and CRM records show activity that never became revenue.</p>
+<p>SyncLead integrations are built around that single state. Mailboxes and calendars connect over OAuth, so SyncLead never asks for or stores an email password. Meetings booked through SyncLead land on the connected calendar with the right conferencing link, the sequence stops, and the outcome syncs to the CRM. This guide explains each connection, what it does, and where to read the detail.</p>
+<figure><img src="/images/pages/integrations-overview.webp" alt="SyncLead integrations screen showing connected mailbox, calendar, CRM, and meeting tools" loading="lazy" /><figcaption>SyncLead integrations screen showing connected mailbox, calendar, CRM, and meeting tools</figcaption></figure>
+<p>*Caption: Connected tools inside SyncLead, with mailbox, calendar, CRM, and conferencing status in one view.*</p>
+<h2 id="mailbox-integrations">Mailbox integrations</h2>
+<h3>Google Workspace</h3>
+<p>Connect Gmail mailboxes for sending and reply handling, with Google Calendar and Google Meet attached to the same account. Sender rotation spreads volume across connected mailboxes, authentication records are verified continuously, and replies return to the unified inbox with intent classification. Read the <a href="/integrations/google-workspace/">Google Workspace integration</a> page for setup and workflow detail.</p>
+<h3>Microsoft 365</h3>
+<p>Connect Outlook mailboxes through Microsoft Graph, with Microsoft Teams conferencing for booked meetings. Teams running Microsoft 365 across the company keep sending, replies, calendar blocking, and meeting links inside one identity provider. Read the <a href="/integrations/microsoft-365/">Microsoft 365 integration</a> page.</p>
+<p>Mailbox health across both providers is monitored continuously: SPF, DKIM, DMARC, and MX records, bounce classification, blocklist checks, and quarantine for risky addresses. The monitoring model is explained in <a href="/email-deliverability-monitoring/">email deliverability monitoring</a>.</p>
+<h2 id="calendar-integrations">Calendar integrations</h2>
+<h3>Google Calendar</h3>
+<p>Two-way sync means busy time on a rep&#x27;s Google Calendar blocks booking slots automatically, and meetings booked in SyncLead appear on that calendar with invite details and a Google Meet link. Round-robin routing pools availability across the team so prospects always see real open times. Read the <a href="/integrations/google-calendar/">Google Calendar integration</a> page.</p>
+<h3>Microsoft Teams</h3>
+<p>For Microsoft 365 teams, booked meetings generate Teams links and land on Outlook calendars. The booking flow, reminders, and no-show recovery behave the same as with Google, so mixed-provider teams run one process. Read the <a href="/integrations/microsoft-teams/">Microsoft Teams integration</a> page.</p>
+<p>Calendar depth is what separates native booking from a pasted link. The full model is covered in <a href="/automated-meeting-booking/">automated meeting booking</a>.</p>
+<h2 id="crm-integration">CRM integration</h2>
+<h3>HubSpot</h3>
+<p>Bi-directional sync keeps contacts, deals, and meeting outcomes aligned between SyncLead and HubSpot. A booked meeting, a cancellation, and a no-show recovery result all write back, so pipeline reporting reflects what actually happened in outreach. Read the <a href="/integrations/hubspot/">HubSpot integration</a> page.</p>
+<p>CRM sync matters most when outreach volume grows: without it, reps reconcile spreadsheets against inboxes and meetings get lost between systems. Agencies running client pipelines feel this first, as covered in <a href="/cold-email-software-for-agencies/">cold email software for agencies</a>.</p>
+<h2 id="meeting-integrations">Meeting integrations</h2>
+<h3>Zoom</h3>
+<p>Booked meetings can generate Zoom links automatically, with the join details inside the calendar invite and reminder messages. Prospects join from the invite they already have, and attendance state feeds the recovery flow if they do not show. Read the <a href="/integrations/zoom/">Zoom integration</a> page.</p>
+<h2 id="how-the-connections-work-together">How the connections work together</h2>
+<p>A typical flow shows why integration state matters. A cold email leaves a Google Workspace mailbox in a rotated pool. The prospect replies with interest; AI intent classification routes the thread and drops a booking link prefilled with their details. They pick a slot that respects the assigned rep&#x27;s Google Calendar busy time. The invite carries a Meet or Zoom link, the sequence stops, reminders go out, and HubSpot records the meeting. If the prospect misses the call, recovery sequences offer a rebooking link and the CRM outcome updates again. Every step reads and writes the same record, which is the core of <a href="/cold-email-to-meeting-automation/">cold email to meeting automation</a>.</p>
+<p>*Caption: One engine across sending, replies, booking, and CRM sync, instead of separate tools passing state between them.*</p>
+<h2 id="security-and-access">Security and access</h2>
+<p>Connections use OAuth with scoped permissions. Admins control which mailboxes and calendars are connected, agency operators delegate client workspace access without sharing credentials, and activity logs record connection changes, sends, replies, bookings, and recovery actions. The wider platform context is covered in the <a href="/sales-engagement-platform/">sales engagement platform</a> overview, and tool-by-tool comparisons live in the <a href="/alternatives/">alternatives guide</a> and <a href="/comparisons/">comparisons guide</a>.</p>
+<p>For official background on the connected platforms, see <a href="https://workspace.google.com">Google Workspace</a>, <a href="https://www.microsoft.com/en-us/microsoft-365">Microsoft 365</a>, and <a href="https://www.hubspot.com">HubSpot</a>.</p>
+<h2 id="decision-table-connect-in-this-order">Decision table: connect in this order</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Step</th><th scope="col">Connection</th><th scope="col">What it unlocks</th></tr></thead><tbody><tr><th scope="row">1</th><td><a href="/integrations/google-workspace/">Google Workspace</a> or <a href="/integrations/microsoft-365/">Microsoft 365</a></td><td>Sending mailboxes, reply capture, rotation pool</td></tr><tr><th scope="row">2</th><td><a href="/integrations/google-calendar/">Google Calendar</a> or <a href="/integrations/microsoft-teams/">Microsoft Teams</a></td><td>Real availability, busy blocking, invite delivery</td></tr><tr><th scope="row">3</th><td><a href="/integrations/zoom/">Zoom</a> or native Meet and Teams links</td><td>Join details inside every invite and reminder</td></tr><tr><th scope="row">4</th><td><a href="/integrations/hubspot/">HubSpot</a></td><td>Contact, deal, and meeting outcome sync</td></tr><tr><th scope="row">5</th><td>Agency workspaces and roles</td><td>Delegated client access without shared credentials</td></tr></tbody></table></div>
+<h2 id="how-to-choose-your-connection-set">How to choose your connection set</h2>
+<p>Start from the identity provider your company already runs. Google shops connect Workspace mailboxes, Calendar, and Meet as one motion. Microsoft shops connect Outlook mailboxes, Outlook calendars, and Teams links the same way. Mixed teams connect both; rotation, intent classification, booking, and recovery behave identically across providers, so process does not fork by rep.</p>
+<p>Add Zoom when prospects expect it or when calls are recorded there. Add HubSpot as soon as outreach volume makes manual pipeline updates unreliable, which for most teams is earlier than they expect: the first month a rep forgets to log a booked meeting, reporting and follow-up both suffer.</p>
+<h2 id="what-good-integration-state-looks-like">What good integration state looks like</h2>
+<p>A healthy setup answers yes to five checks. Busy calendar time never appears as a bookable slot. A booked meeting stops the sequence without anyone touching the prospect record. The invite carries a working join link. Reminders reference the correct time and link. The CRM shows the meeting, the outcome, and any recovery result without manual entry. When any answer is no, the gap is usually state passing between tools, and consolidating that state is the point of the <a href="/sales-engagement-platform/">sales engagement platform</a> model. Compare how other platforms handle these connections in the <a href="/alternatives/">alternatives guide</a>.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3>Does SyncLead store mailbox passwords?</h3>
+<p>No. Mailboxes and calendars connect over OAuth, so credentials stay with Google or Microsoft and access can be revoked from the provider side at any time.</p>
+<h3>Can a team mix Google and Microsoft mailboxes?</h3>
+<p>Yes. Google Workspace and Microsoft 365 mailboxes can run in the same workspace and the same rotation pool, with calendar and conferencing following each rep&#x27;s provider.</p>
+<h3>What happens in the CRM when a meeting is booked?</h3>
+<p>The meeting, its outcome, and recovery results sync to HubSpot, so the contact and deal records show the booked call, any cancellation, and the final attended or no-show state.</p>
+<h3>How were these integration descriptions prepared?</h3>
+<p>SyncLead is our product. Last checked: 29 Dec 2026, against each vendor public product pages.</p>
+<h2 id="seo-metadata">SEO metadata</h2>
+<ul><li>Title: SyncLead Integrations: Google, Microsoft, HubSpot, Zoom | SyncLead</li><li>Meta description: Connect Google Workspace, Microsoft 365, Google Calendar, Microsoft Teams, HubSpot, and Zoom to SyncLead for cold email, booking, and CRM sync in one state.</li><li>Canonical path: /integrations/</li><li>Schema type: CollectionPage with ItemList and FAQPage</li></ul>
+</GuideLayout>
+<style>
+  .table-wrap { overflow-x: auto; margin: 22px 0 28px; }
+  .table-wrap table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .table-wrap th, .table-wrap td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; color: var(--ink-2); }
+  .table-wrap thead th { color: #fff; background: rgba(14,22,38,.9); }
+  figure { margin: 26px 0; }
+  figure img { width: 100%; border-radius: 14px; border: 1px solid var(--line); }
+  figcaption { margin-top: 8px; font-size: 12.5px; color: var(--ink-3); text-align: center; }
+  ol { margin: 0 0 22px; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; color: var(--ink-2); font-size: 15px; line-height: 1.68; }
+</style>

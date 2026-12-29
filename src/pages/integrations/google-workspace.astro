@@ -1,0 +1,96 @@
+---
+import GuideLayout from '@/layouts/GuideLayout.astro';
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Integrations', href: '/integrations/' },
+  { label: 'Google Workspace Integration', href: '/integrations/google-workspace/' },
+];
+const toc = [
+  { id: 'integration-at-a-glance', label: 'Integration at a glance' },
+  { id: 'what-the-google-workspace-integration-does', label: 'What the Google Workspace integration does' },
+  { id: 'what-syncs-and-in-which-direction', label: 'What syncs, and in which direction' },
+  { id: 'how-setup-works', label: 'How setup works' },
+  { id: 'permissions-review', label: 'Permissions review' },
+  { id: 'the-reply-to-meeting-workflow-with-google-workspace', label: 'The reply-to-meeting workflow with Google Workspace' },
+  { id: 'honest-limits-and-what-does-not-sync', label: 'Honest limits and what does not sync' },
+  { id: 'disconnecting-and-revoking-access', label: 'Disconnecting and revoking access' },
+  { id: 'frequently-asked-questions', label: 'Frequently asked questions' },
+  { id: 'related-pages', label: 'Related pages' }
+];
+const relatedPages = [
+  { href: '/cold-email-to-meeting-automation/', label: 'Cold Email to Meeting Automation', desc: 'The full reply-to-booked-meeting loop in one engine.', tag: 'Guide' },{ href: '/alternatives/', label: 'Alternatives Guide', desc: 'Compare SyncLead with the tools teams switch from.', tag: 'Alternatives' },{ href: '/integrations/', label: 'Integrations Guide', desc: 'Mailbox, calendar, CRM and meeting tools connected over OAuth.', tag: 'Integrations' }
+];
+---
+<GuideLayout
+  title='Google Workspace Cold Email Integration | SyncLead'
+  description='Connect Gmail mailboxes to SyncLead for sending rotation, unified inbox reply capture, SPF, DKIM, and DMARC checks, and Google Meet booking links.'
+  slug="/integrations/google-workspace/"
+  eyebrow="Integrations"
+  h1='Google Workspace Cold Email Integration: Send From Gmail and Turn Replies Into Meetings'
+  lead='Cold email works best when it sends from real mailboxes your team already owns, and when every reply lands in one place where it can become a booked meeting. The SyncLead Google Workspace integration connects your Gmail mailboxes to SyncLead so outreach sends from your own Google'
+  breadcrumbs={breadcrumbs}
+  toc={toc}
+  relatedPages={relatedPages}
+  softwareDescription="SyncLead connects cold email outreach, AI reply intent, meeting booking and no-show recovery in one engine."
+  includeOffers={false}
+>
+<p>Cold email works best when it sends from real mailboxes your team already owns, and when every reply lands in one place where it can become a booked meeting. The SyncLead Google Workspace integration connects your Gmail mailboxes to SyncLead so outreach sends from your own Google Workspace accounts, replies are captured in a unified inbox, sequence steps stop the moment a prospect answers, and booking links carry Google Meet details without anyone copying information between tools.</p>
+<p>Many outbound setups split those jobs across separate products, so follow-ups keep firing after a prospect has responded and interested answers sit unread in individual inboxes. SyncLead joins the pieces into one workflow: sending, reply capture, intent classification, booking, reminders, and recovery all run from the same workspace. Start with the <a href="/integrations/">integrations guide</a> and <a href="/cold-email-to-meeting-automation/">cold email to meeting automation</a> for the wider picture.</p>
+<figure><img src="/images/pages/integrations-overview.webp" alt="SyncLead connected tools showing Google Workspace mailboxes alongside calendar and CRM connections" loading="lazy" /><figcaption>SyncLead connected tools showing Google Workspace mailboxes alongside calendar and CRM connections</figcaption></figure>
+<p>*Caption: Connected tools in SyncLead, including Google Workspace mailboxes managed alongside calendar and CRM connections.*</p>
+<h2 id="integration-at-a-glance">Integration at a glance</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Capability</th><th scope="col">How it works with Google Workspace</th></tr></thead><tbody><tr><th scope="row">Authorization</th><td>Google OAuth sign-in for each mailbox, no password stored</td></tr><tr><th scope="row">Sending</th><td>Campaigns send from your connected Gmail mailboxes</td></tr><tr><th scope="row">Sending rotation</th><td>Volume spreads across connected mailboxes instead of one sender</td></tr><tr><th scope="row">Reply capture</th><td>Replies collect in the SyncLead unified inbox with intent classification</td></tr><tr><th scope="row">Sequence control</th><td>A reply, booking, or opt-out stops remaining sequence steps</td></tr><tr><th scope="row">Authentication checks</th><td>SPF, DKIM, and DMARC status verified for each sending domain</td></tr><tr><th scope="row">Meeting links</th><td>Google Meet links attach to booked meetings automatically</td></tr><tr><th scope="row">Revocation</th><td>Disconnect in SyncLead or revoke access in Google at any time</td></tr></tbody></table></div>
+<h2 id="what-the-google-workspace-integration-does">What the Google Workspace integration does</h2>
+<p>The integration connects individual Gmail mailboxes inside your Google Workspace domain to your SyncLead workspace. Each mailbox is authorized by its owner through Google&#x27;s own sign-in screens. SyncLead never asks for or stores a Gmail password. Access runs through OAuth tokens scoped to the permissions shown during authorization, and each mailbox owner, or a Google Workspace admin, can revoke that access whenever they choose.</p>
+<p>Once a mailbox is connected, SyncLead can send campaign email from that address, watch for replies to campaign threads, and keep mailbox health visible while sequences run. Sending from real mailboxes matters for outbound. Prospects see a genuine sender at your company domain, replies come back to a real address, and the conversation thread stays intact when a rep takes over.</p>
+<p>Connected mailboxes also support sending rotation. Instead of pushing an entire campaign through one address, SyncLead spreads volume across the mailboxes you connect, respecting per-mailbox sending limits you set. Rotation protects any single mailbox from carrying more volume than it should and lets a team scale outbound by adding mailboxes rather than overloading the ones already in use.</p>
+<p>Reply capture is the other half of the connection. When a prospect answers a campaign email, the reply appears in the SyncLead unified inbox, matched to the prospect, the sequence, and the sending mailbox. Intent classification separates interested answers from referrals, questions, polite declines, and out-of-office messages, so reps spend attention on replies that can become meetings.</p>
+<p>Authentication verification sits underneath both sending and replies. SyncLead checks that SPF, DKIM, and DMARC records are present and aligned for each sending domain, and surfaces problems before they quietly damage delivery. That checking works together with <a href="/email-deliverability-monitoring/">email deliverability monitoring</a>, which watches mailbox health and bounce signals while campaigns run. Finally, when a reply becomes a booking, Google Meet links attach to the meeting automatically, so nobody pastes a conferencing link by hand.</p>
+<h2 id="what-syncs-and-in-which-direction">What syncs, and in which direction</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Data</th><th scope="col">Direction</th><th scope="col">When it moves</th></tr></thead><tbody><tr><th scope="row">Campaign email</th><td>SyncLead to Google Workspace</td><td>At send time, from the connected Gmail mailbox</td></tr><tr><th scope="row">Prospect replies to campaign threads</th><td>Google Workspace to SyncLead</td><td>As soon as the reply arrives in the mailbox</td></tr><tr><th scope="row">Reply intent classification</th><td>Created in SyncLead</td><td>When the reply is captured in the unified inbox</td></tr><tr><th scope="row">Sequence stop on reply or opt-out</th><td>Applied in SyncLead</td><td>Immediately when the signal is recorded</td></tr><tr><th scope="row">Mailbox health and bounce signals</th><td>Google Workspace to SyncLead</td><td>Continuously while campaigns run</td></tr><tr><th scope="row">SPF, DKIM, and DMARC status</th><td>Checked against your domain records</td><td>At connection and during ongoing monitoring</td></tr><tr><th scope="row">Booked meeting with Google Meet link</th><td>SyncLead to Google Calendar and the prospect</td><td>At the moment a prospect confirms a slot</td></tr><tr><th scope="row">Reschedule and cancellation updates</th><td>SyncLead to Google Calendar and the prospect</td><td>Immediately, updating the existing event</td></tr></tbody></table></div>
+<p>Sending moves outward from SyncLead through your Gmail mailboxes, with rotation deciding which mailbox carries which message according to the limits you set. Replies move the other way: SyncLead watches connected mailboxes for answers to campaign threads and brings them into the unified inbox, where classification and sequence control happen at once.</p>
+<p>Signals matter as much as messages. A hard bounce or opt-out stops further email to that prospect, an interested reply stops follow-ups and opens the path to a booking link, and a confirmed booking creates the calendar event with a Google Meet link.</p>
+<h2 id="how-setup-works">How setup works</h2>
+<p>Setup needs each mailbox owner to authorize their own account, or a Google Workspace admin to guide the process for the domain.</p>
+<ol><li>Open Integrations in your SyncLead workspace and choose Google Workspace.</li><li>Sign in with the Gmail mailbox you want to connect. Google handles the sign-in on its own screens, and SyncLead never sees or stores the mailbox password.</li><li>Review the permissions Google lists before you approve. The screen shows exactly what access the connection requests, such as sending mail and reading replies to campaign threads.</li><li>Approve access and return to SyncLead. The mailbox appears as connected, and you can set its daily sending limit and rotation behavior.</li><li>Check the authentication status for the sending domain. SyncLead shows whether SPF, DKIM, and DMARC records are in place, and flags anything missing so you can fix DNS before launching.</li><li>Send a test campaign to an internal address, reply to it, and confirm the reply appears in the unified inbox with the sequence stopped. Then book a test meeting and confirm the confirmation carries a Google Meet link.</li><li>Connect the remaining mailboxes the same way, then roll the connection out to live campaigns once the test thread and test booking look right.</li></ol>
+<p>Google&#x27;s own documentation explains the pieces behind this setup. The <a href="https://support.google.com/a/answer/33786">Google Workspace guide to SPF records</a> covers how sending servers are authorized for your domain, and the <a href="https://developers.google.com/identity/protocols/oauth2">Google documentation on OAuth 2.0</a> describes how authorization works without sharing a password.</p>
+<h2 id="permissions-review">Permissions review</h2>
+<p>Before anyone approves access, pause on the permission screen. Google lists each capability the connection requests in plain language, and nothing is granted until the mailbox owner approves. Access is scoped to the mailbox being connected, not to the whole Google Workspace domain, so connecting one sender does not expose every account in the organization.</p>
+<p>Admins keep control as well. A Google Workspace admin can review third-party access for the domain, restrict which apps users may authorize, and revoke SyncLead&#x27;s access for a mailbox or for the domain at any time.</p>
+<h2 id="the-reply-to-meeting-workflow-with-google-workspace">The reply-to-meeting workflow with Google Workspace</h2>
+<p>Consider a typical sequence. A prospect receives a short, relevant email from a connected Gmail mailbox at your domain. She replies asking for more detail and a time to talk. SyncLead captures the reply in the unified inbox, classifies the intent as interested, and stops the remaining sequence steps immediately, so she never receives a scheduled follow-up asking whether she saw the first message. The booking link goes into the conversation with her details already filled in, and she picks a slot that respects the host&#x27;s real availability through the <a href="/integrations/google-calendar/">Google Calendar integration</a>.</p>
+<p>The confirmation carries the Google Meet link, reminders go out ahead of the call, and the host&#x27;s calendar shows the meeting with the booking answers attached. If she needs to move the call, rescheduling updates the same event. If she misses it, the recovery flow gives her a simple path to rebook. This is the core of <a href="/automated-meeting-booking/">automated meeting booking</a> inside the wider <a href="/sales-engagement-platform/">sales engagement platform</a>: the mailbox is where the conversation starts, and SyncLead protects the path from first reply to held meeting.</p>
+<figure><img src="/images/pages/unified-inbox-intent.webp" alt="SyncLead unified inbox showing classified replies from connected Gmail mailboxes" loading="lazy" /><figcaption>SyncLead unified inbox showing classified replies from connected Gmail mailboxes</figcaption></figure>
+<p>*Caption: The SyncLead unified inbox, where replies from connected Gmail mailboxes arrive classified by intent.*</p>
+<h2 id="honest-limits-and-what-does-not-sync">Honest limits and what does not sync</h2>
+<p>A few boundaries are worth stating plainly. The integration works with the mailboxes you connect; it does not read or manage mail in accounts nobody authorized. Historical email from before the connection date is not imported into the unified inbox, so the inbox reflects campaign activity from connection onward. Authentication checks report the state of your SPF, DKIM, and DMARC records, but fixing DNS still happens in your domain settings, and records can take time to propagate after a change.</p>
+<p>Sending stays subject to Google&#x27;s own limits and policies; rotation helps you stay inside sensible volume, but SyncLead cannot raise limits Google sets. A prospect who writes a brand-new message to a different address may need a rep to link that conversation manually.</p>
+<h2 id="disconnecting-and-revoking-access">Disconnecting and revoking access</h2>
+<p>Disconnecting is simple and reversible. Inside SyncLead, open the connected mailbox and choose disconnect; sending from that mailbox stops, and reply capture for it ends. Campaigns assigned to that mailbox should be paused or reassigned first so no sequence is left without a sender.</p>
+<p>You can also revoke access from the Google side. A mailbox owner can remove third-party access in their Google Account settings, and a Google Workspace admin can revoke access for users across the domain. Revoking in Google ends the connection even if the mailbox still appears in SyncLead, and reconnecting later means running the same OAuth authorization again.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3>Does SyncLead store my Gmail password?</h3>
+<p>No. Each mailbox connects through Google OAuth authorization on Google&#x27;s own sign-in screens. SyncLead receives scoped access tokens, never the password, and access can be revoked in Google at any time.</p>
+<h3>How many mailboxes can I connect?</h3>
+<p>You can connect the mailboxes your team sends from and spread volume across them with rotation.</p>
+<h3>What happens when a prospect replies?</h3>
+<p>The reply appears in the SyncLead unified inbox matched to the prospect and sequence, intent classification is attached, and remaining sequence steps stop immediately.</p>
+<h3>Does SyncLead check SPF, DKIM, and DMARC?</h3>
+<p>Yes. SyncLead verifies authentication records for each sending domain at connection and during ongoing monitoring, and flags missing or misaligned records so you can correct DNS before delivery suffers.</p>
+<h3>Do booked meetings include a Google Meet link?</h3>
+<p>Yes. When a prospect books through a SyncLead booking page, the calendar event and confirmation include a Google Meet link automatically, and reschedules keep the meeting details current.</p>
+<h2 id="related-pages">Related pages</h2>
+<ul><li><a href="/integrations/">Integrations guide</a></li><li><a href="/integrations/google-calendar/">Google Calendar integration</a></li><li><a href="/integrations/hubspot/">HubSpot integration</a></li><li><a href="/integrations/microsoft-365/">Microsoft 365 integration</a></li><li><a href="/integrations/microsoft-teams/">Microsoft Teams integration</a></li><li><a href="/integrations/zoom/">Zoom integration</a></li><li><a href="/cold-email-to-meeting-automation/">Cold email to meeting automation</a></li><li><a href="/automated-meeting-booking/">Automated meeting booking</a></li><li><a href="/email-deliverability-monitoring/">Email deliverability monitoring</a></li><li><a href="/sales-engagement-platform/">Sales engagement platform</a></li><li><a href="/cold-email-software-for-agencies/">Cold email software for agencies</a></li></ul>
+<h2 id="seo-metadata">SEO metadata</h2>
+<ul><li>Title: Google Workspace Cold Email Integration | SyncLead</li><li>Meta description: Connect Gmail mailboxes to SyncLead for sending rotation, unified inbox reply capture, SPF, DKIM, and DMARC checks, and Google Meet booking links.</li><li>Canonical: https://synclead.io/integrations/google-workspace/</li><li>Schema: WebPage, SoftwareApplication, BreadcrumbList, FAQPage</li></ul>
+</GuideLayout>
+<style>
+  .table-wrap { overflow-x: auto; margin: 22px 0 28px; }
+  .table-wrap table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .table-wrap th, .table-wrap td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; color: var(--ink-2); }
+  .table-wrap thead th { color: #fff; background: rgba(14,22,38,.9); }
+  figure { margin: 26px 0; }
+  figure img { width: 100%; border-radius: 14px; border: 1px solid var(--line); }
+  figcaption { margin-top: 8px; font-size: 12.5px; color: var(--ink-3); text-align: center; }
+  ol { margin: 0 0 22px; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; color: var(--ink-2); font-size: 15px; line-height: 1.68; }
+</style>

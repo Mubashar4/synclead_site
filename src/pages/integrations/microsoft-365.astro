@@ -1,0 +1,96 @@
+---
+import GuideLayout from '@/layouts/GuideLayout.astro';
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Integrations', href: '/integrations/' },
+  { label: 'Microsoft 365 Integration', href: '/integrations/microsoft-365/' },
+];
+const toc = [
+  { id: 'integration-at-a-glance', label: 'Integration at a glance' },
+  { id: 'what-the-microsoft-365-integration-does', label: 'What the Microsoft 365 integration does' },
+  { id: 'sending-rotation-across-outlook-mailboxes', label: 'Sending rotation across Outlook mailboxes' },
+  { id: 'reply-capture-and-intent-classification', label: 'Reply capture and intent classification' },
+  { id: 'authentication-spf-dkim-and-dmarc', label: 'Authentication: SPF, DKIM, and DMARC' },
+  { id: 'outlook-calendar-busy-blocking', label: 'Outlook calendar busy blocking' },
+  { id: 'what-syncs-and-in-which-direction', label: 'What syncs, and in which direction' },
+  { id: 'how-setup-works', label: 'How setup works' },
+  { id: 'the-reply-to-meeting-workflow-with-microsoft-365', label: 'The reply-to-meeting workflow with Microsoft 365' },
+  { id: 'honest-limits-what-does-not-sync', label: 'Honest limits: what does not sync' }
+];
+const relatedPages = [
+  { href: '/cold-email-to-meeting-automation/', label: 'Cold Email to Meeting Automation', desc: 'The full reply-to-booked-meeting loop in one engine.', tag: 'Guide' },{ href: '/alternatives/', label: 'Alternatives Guide', desc: 'Compare SyncLead with the tools teams switch from.', tag: 'Alternatives' },{ href: '/integrations/', label: 'Integrations Guide', desc: 'Mailbox, calendar, CRM and meeting tools connected over OAuth.', tag: 'Integrations' }
+];
+---
+<GuideLayout
+  title='Microsoft 365 Cold Email Integration | SyncLead'
+  description='Connect Outlook mailboxes to SyncLead through Microsoft Graph for sending rotation, reply capture, authentication monitoring, and calendar-aware booking.'
+  slug="/integrations/microsoft-365/"
+  eyebrow="Integrations"
+  h1='Microsoft 365 Cold Email Integration That Turns Outlook Replies Into Booked Meetings'
+  lead='If your team already sends from Outlook, you should not need a second sending identity, a separate reply inbox, and a manual calendar check just to run outbound. The SyncLead Microsoft 365 integration connects your Outlook mailboxes through Microsoft Graph so sequences send from '
+  breadcrumbs={breadcrumbs}
+  toc={toc}
+  relatedPages={relatedPages}
+  softwareDescription="SyncLead connects cold email outreach, AI reply intent, meeting booking and no-show recovery in one engine."
+  includeOffers={false}
+>
+<p>If your team already sends from Outlook, you should not need a second sending identity, a separate reply inbox, and a manual calendar check just to run outbound. The SyncLead Microsoft 365 integration connects your Outlook mailboxes through Microsoft Graph so sequences send from real Microsoft 365 accounts, replies are captured as they arrive, intent is classified in the unified inbox, and interested prospects move straight to a booking page that respects the host&#x27;s Outlook calendar.</p>
+<p>SyncLead closes that loop: sending, reply capture, sequence stop, booking, reminders, and recovery work as one workflow, while Microsoft 365 remains the mailbox and calendar system your organization already administers. Start with the <a href="/integrations/">integrations guide</a>, and read <a href="/cold-email-to-meeting-automation/">cold email to meeting automation</a> for the wider workflow.</p>
+<figure><img src="/images/pages/integrations-overview.webp" alt="SyncLead connected tools showing Microsoft 365 mailboxes alongside calendar and CRM connections" loading="lazy" /><figcaption>SyncLead connected tools showing Microsoft 365 mailboxes alongside calendar and CRM connections</figcaption></figure>
+<p>*Caption: Microsoft 365 mailboxes connected in SyncLead alongside calendar, conferencing, and CRM tools.*</p>
+<h2 id="integration-at-a-glance">Integration at a glance</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Capability</th><th scope="col">How it works with Microsoft 365</th></tr></thead><tbody><tr><th scope="row">Authorization</th><td>OAuth sign-in through Microsoft, with no mailbox password stored</td></tr><tr><th scope="row">Sending</th><td>Sequences send from connected Outlook mailboxes through Microsoft Graph</td></tr><tr><th scope="row">Rotation</th><td>Sends spread across connected mailboxes under per-mailbox daily limits</td></tr><tr><th scope="row">Reply capture</th><td>Replies, bounces, and out-of-office messages are captured and classified</td></tr><tr><th scope="row">Sequence control</th><td>A reply, booking, or opt-out stops remaining sequence steps</td></tr><tr><th scope="row">Calendar blocking</th><td>Outlook calendar busy time blocks booking availability</td></tr><tr><th scope="row">Authentication checks</th><td>SPF, DKIM, and DMARC status is monitored per sending domain</td></tr><tr><th scope="row">Revocation</th><td>Disconnect in SyncLead or revoke consent in Microsoft at any time</td></tr></tbody></table></div>
+<h2 id="what-the-microsoft-365-integration-does">What the Microsoft 365 integration does</h2>
+<p>The integration links each Outlook mailbox you choose to your SyncLead workspace through Microsoft Graph, Microsoft&#x27;s official API for Microsoft 365 data. You sign in with the Microsoft account for that mailbox, review the consent screen Microsoft presents, and approve access. SyncLead never asks for or stores your mailbox password. Access runs on OAuth tokens issued by Microsoft, scoped to the account that granted consent, and revocable by you or your Microsoft 365 administrator.</p>
+<p>Once connected, SyncLead sends sequence email from that mailbox, watches for replies to campaign messages, and reads the owner&#x27;s Outlook calendar availability for booking. A reply is matched to the prospect, the sequence, and the step that prompted it, not left as a loose message in Outlook. A booked meeting is placed against real busy time. Agencies can apply the same pattern per client workspace, as described in <a href="/cold-email-software-for-agencies/">cold email software for agencies</a>, keeping each client&#x27;s tenant separate.</p>
+<h2 id="sending-rotation-across-outlook-mailboxes">Sending rotation across Outlook mailboxes</h2>
+<p>Sending volume from a single mailbox is a deliverability risk and a bottleneck. A campaign can draw on a pool of connected Outlook mailboxes instead of leaning on one account. You set a daily limit per mailbox, and SyncLead distributes sequence steps across the pool while respecting those limits and each mailbox&#x27;s sending schedule. Follow-up steps stay threaded to the mailbox that started the conversation, a mailbox that hits its daily limit pauses until the next sending window, and a mailbox showing health warnings can leave rotation without stopping the campaign. That discipline sits at the center of <a href="/email-deliverability-monitoring/">email deliverability monitoring</a>: watch the signals, cap the volume, and never let one account absorb all the risk.</p>
+<h2 id="reply-capture-and-intent-classification">Reply capture and intent classification</h2>
+<p>Every reply to a sequence sent from a connected mailbox is captured into the SyncLead unified inbox with its campaign context attached, and classified by intent: interested, asking for information, referral to a colleague, not interested, out of office, or opt-out. Reps work from a sorted queue instead of scanning Outlook folders.</p>
+<p>Classification drives action immediately. An interested reply stops the remaining steps and triggers the booking flow. An out-of-office reply pauses the sequence until the prospect returns. An opt-out suppresses the address, and a hard bounce is recorded against the mailbox and prospect record, keeping lists clean.</p>
+<h2 id="authentication-spf-dkim-and-dmarc">Authentication: SPF, DKIM, and DMARC</h2>
+<p>A connected mailbox only performs when its sending domain is authenticated. SyncLead checks SPF, DKIM, and DMARC records for each domain behind your connected mailboxes and surfaces the status in mailbox health monitoring. SPF declares which services may send for the domain, DKIM signs outbound messages so receivers can verify they were not altered, and DMARC tells receivers how to handle mail that fails those checks. When a record is missing or misaligned, SyncLead flags it before volume scales, so your administrator can correct DNS rather than discover the problem through spam-folder placement. Microsoft explains how the records work together in its <a href="https://learn.microsoft.com/en-us/defender-office-365/email-auth-sec-ops-guide">email authentication guide for Microsoft 365</a>.</p>
+<h2 id="outlook-calendar-busy-blocking">Outlook calendar busy blocking</h2>
+<p>Booking only works when the times shown are real. When a host&#x27;s Outlook calendar is connected, SyncLead reads busy time from that calendar and blocks it on the booking page. Internal meetings, focus blocks, and travel are never shown to prospects, and buffer rules you configure are honored as well. The prospect sees genuine availability in their own time zone, picks a slot, and receives a confirmation with the conferencing link.</p>
+<p>Busy blocking pairs naturally with the <a href="/integrations/microsoft-teams/">Microsoft Teams integration</a> for Teams meeting links, or with <a href="/integrations/zoom/">Zoom</a> if your team meets there. Mixed stacks can connect <a href="/integrations/google-workspace/">Google Workspace</a> mailboxes and <a href="/integrations/google-calendar/">Google Calendar</a> availability in the same workspace, and SyncLead respects whichever calendar belongs to the host.</p>
+<figure><img src="/images/pages/mailbox-health-accounts.webp" alt="SyncLead mailbox health monitoring showing authentication and sending status per mailbox" loading="lazy" /><figcaption>SyncLead mailbox health monitoring showing authentication and sending status per mailbox</figcaption></figure>
+<p>*Caption: Mailbox health in SyncLead, with authentication status and sending activity for each connected mailbox.*</p>
+<h2 id="what-syncs-and-in-which-direction">What syncs, and in which direction</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Data</th><th scope="col">Direction</th><th scope="col">When it moves</th></tr></thead><tbody><tr><th scope="row">Sequence email</th><td>SyncLead to Microsoft 365</td><td>At each scheduled step, from the assigned mailbox</td></tr><tr><th scope="row">Replies and thread context</th><td>Microsoft 365 to SyncLead</td><td>As replies arrive in the connected mailbox</td></tr><tr><th scope="row">Bounce and out-of-office signals</th><td>Microsoft 365 to SyncLead</td><td>When the signal lands in the mailbox</td></tr><tr><th scope="row">Outlook calendar busy time</th><td>Microsoft 365 to SyncLead</td><td>Continuously, so availability stays current</td></tr><tr><th scope="row">Booked meeting event</th><td>SyncLead to Microsoft 365</td><td>When a prospect confirms a slot</td></tr><tr><th scope="row">Reschedule and cancellation updates</th><td>SyncLead to Microsoft 365</td><td>Immediately, updating the existing event</td></tr><tr><th scope="row">Mailbox health and authentication status</th><td>Microsoft 365 and DNS to SyncLead</td><td>On each health check while connected</td></tr></tbody></table></div>
+<h2 id="how-setup-works">How setup works</h2>
+<p>Setup is per mailbox and takes a few minutes. Some tenants require administrator consent for third-party app access, so involve your Microsoft 365 administrator early if yours restricts user consent.</p>
+<ol><li>Open Integrations in your SyncLead workspace and choose Microsoft 365.</li><li>Sign in with the Microsoft account for the mailbox you want to connect. Sign-in happens on Microsoft&#x27;s own pages, and SyncLead never sees or stores the password.</li><li>Review the permissions on the Microsoft consent screen, which lists the mail and calendar access being granted. If your tenant requires it, request administrator consent from this screen.</li><li>Approve consent and return to SyncLead. The mailbox shows as connected and its authentication check begins.</li><li>Set the daily sending limit and sending window, and add the mailbox to the rotation pool for its campaigns.</li><li>Connect the host&#x27;s Outlook calendar availability if the same account will host booked meetings.</li><li>Run a test after connecting: send a short sequence to an internal address, reply to it, and book a test meeting from the booking link. Confirm the reply appears classified in the unified inbox, the sequence stops, and the meeting lands on the Outlook calendar without clashing with busy time.</li><li>Roll the mailbox into live campaigns once the test thread and test booking look right.</li></ol>
+<p>Microsoft documents mail access through Microsoft Graph in its <a href="https://learn.microsoft.com/en-us/graph/tutorials/javascript-email">guide to adding email capabilities with Microsoft Graph</a>, a useful page to share with your administrator before the consent conversation.</p>
+<h2 id="the-reply-to-meeting-workflow-with-microsoft-365">The reply-to-meeting workflow with Microsoft 365</h2>
+<p>A prospect receives a relevant email from a connected mailbox in the rotation pool and replies asking for detail and a time to talk. SyncLead captures the reply, classifies the intent as interested, stops the remaining steps, and answers with a booking link carrying her details. She picks a slot that respects the host&#x27;s Outlook calendar busy time and receives a confirmation with a Teams or Zoom link. Reminders go out ahead of the call, and if she misses the meeting, the recovery flow gives her a simple path to rebook.</p>
+<p>With <a href="/integrations/hubspot/">HubSpot</a> connected, the reply context and booked meeting land on the CRM record too. This is what <a href="/automated-meeting-booking/">automated meeting booking</a> and the wider <a href="/sales-engagement-platform/">sales engagement platform</a> protect: no manual handoff between the reply and the meeting.</p>
+<h2 id="honest-limits-what-does-not-sync">Honest limits: what does not sync</h2>
+<p>The integration works with mailboxes in Microsoft 365 tenants; personal Outlook.com accounts and on-premises Exchange servers are outside the connection. A mailbox must be a real, licensed account that can grant consent, so send-only aliases cannot connect on their own. Historical mail from before the connection date is not imported, and replies to email sent outside SyncLead are not classified as campaign replies. Calendar reading covers busy time for availability; SyncLead does not copy event titles or attendee lists from existing Outlook events. Tenant policies still govern the account, so sending limits, consent restrictions, and conditional access rules set by your administrator apply exactly as they do in Outlook.</p>
+<h2 id="disconnecting-and-revoking-access">Disconnecting and revoking access</h2>
+<p>Disconnect a mailbox in SyncLead at any time to stop sending, reply capture, and calendar reading for that account. Rotation pools continue through the remaining mailboxes, and a sequence assigned solely to the disconnected mailbox pauses rather than sending from an unexpected account. Your administrator can also withdraw consent in the Microsoft Entra admin center, invalidating the tokens Microsoft issued. Disconnecting deletes no mail, removes no booked calendar events, and erases no campaign history; reconnecting repeats the same OAuth consent flow, with no password ever stored.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3>Does SyncLead store my Microsoft 365 password?</h3>
+<p>No. Connection happens through Microsoft OAuth sign-in and consent. SyncLead holds tokens issued by Microsoft, and you or your administrator can revoke them at any time.</p>
+<h3>Can I connect more than one Outlook mailbox?</h3>
+<p>Yes. Connect each mailbox separately and add them to rotation pools with individual daily limits. Sends spread across the pool while replies stay threaded to the mailbox that started each conversation.</p>
+<h3>What happens when a prospect replies?</h3>
+<p>The reply is captured into the unified inbox, classified by intent, and the sequence stops or pauses accordingly. Interested replies move to booking, out-of-office replies pause, and opt-outs suppress the address.</p>
+<h3>Does booking respect my existing Outlook calendar?</h3>
+<p>Yes. Busy time from the host&#x27;s connected Outlook calendar blocks booking availability, along with your buffer rules, so prospects only see genuinely open slots.</p>
+<h3>What if our tenant requires administrator consent?</h3>
+<p>The consent screen provides an administrator approval path. Your Microsoft 365 administrator reviews the requested mail and calendar permissions in Microsoft Entra and grants consent for the users who need the connection.</p>
+<h2 id="related-pages">Related pages</h2>
+<ul><li><a href="/integrations/">Integrations guide</a></li><li><a href="/integrations/microsoft-teams/">Microsoft Teams integration</a></li><li><a href="/integrations/google-workspace/">Google Workspace integration</a></li><li><a href="/integrations/google-calendar/">Google Calendar integration</a></li><li><a href="/integrations/hubspot/">HubSpot integration</a></li><li><a href="/integrations/zoom/">Zoom integration</a></li><li><a href="/cold-email-to-meeting-automation/">Cold email to meeting automation</a></li><li><a href="/automated-meeting-booking/">Automated meeting booking</a></li><li><a href="/email-deliverability-monitoring/">Email deliverability monitoring</a></li><li><a href="/sales-engagement-platform/">Sales engagement platform</a></li><li><a href="/cold-email-software-for-agencies/">Cold email software for agencies</a></li></ul>
+<h2 id="seo-metadata">SEO metadata</h2>
+<ul><li>Title: Microsoft 365 Cold Email Integration | SyncLead</li><li>Meta description: Connect Outlook mailboxes to SyncLead through Microsoft Graph for sending rotation, reply capture, authentication monitoring, and calendar-aware booking.</li><li>Canonical: https://synclead.io/integrations/microsoft-365/</li><li>Schema: WebPage, SoftwareApplication, BreadcrumbList, FAQPage</li></ul>
+</GuideLayout>
+<style>
+  .table-wrap { overflow-x: auto; margin: 22px 0 28px; }
+  .table-wrap table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .table-wrap th, .table-wrap td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; color: var(--ink-2); }
+  .table-wrap thead th { color: #fff; background: rgba(14,22,38,.9); }
+  figure { margin: 26px 0; }
+  figure img { width: 100%; border-radius: 14px; border: 1px solid var(--line); }
+  figcaption { margin-top: 8px; font-size: 12.5px; color: var(--ink-3); text-align: center; }
+  ol { margin: 0 0 22px; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; color: var(--ink-2); font-size: 15px; line-height: 1.68; }
+</style>

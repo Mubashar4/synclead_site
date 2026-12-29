@@ -1,0 +1,93 @@
+---
+import GuideLayout from '@/layouts/GuideLayout.astro';
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Integrations', href: '/integrations/' },
+  { label: 'Zoom Integration', href: '/integrations/zoom/' },
+];
+const toc = [
+  { id: 'integration-at-a-glance', label: 'Integration at a glance' },
+  { id: 'what-the-zoom-integration-does', label: 'What the Zoom integration does' },
+  { id: 'choosing-zoom-meet-or-teams-per-event-type', label: 'Choosing Zoom, Meet, or Teams per event type' },
+  { id: 'what-syncs-and-in-which-direction', label: 'What syncs, and in which direction' },
+  { id: 'how-setup-works', label: 'How setup works' },
+  { id: 'the-reply-to-meeting-workflow-with-zoom', label: 'The reply-to-meeting workflow with Zoom' },
+  { id: 'honest-limits-what-does-not-sync', label: 'Honest limits: what does not sync' },
+  { id: 'disconnecting-and-revoking-access', label: 'Disconnecting and revoking access' },
+  { id: 'frequently-asked-questions', label: 'Frequently asked questions' },
+  { id: 'related-pages', label: 'Related pages' }
+];
+const relatedPages = [
+  { href: '/cold-email-to-meeting-automation/', label: 'Cold Email to Meeting Automation', desc: 'The full reply-to-booked-meeting loop in one engine.', tag: 'Guide' },{ href: '/alternatives/', label: 'Alternatives Guide', desc: 'Compare SyncLead with the tools teams switch from.', tag: 'Alternatives' },{ href: '/integrations/', label: 'Integrations Guide', desc: 'Mailbox, calendar, CRM and meeting tools connected over OAuth.', tag: 'Integrations' }
+];
+---
+<GuideLayout
+  title='Zoom Integration for Cold Email Meetings | SyncLead'
+  description='Connect Zoom to SyncLead so every booked cold email meeting gets an automatic Zoom link in the invite and reminders, with reschedule, cancellation, and no-show recovery handled.'
+  slug="/integrations/zoom/"
+  eyebrow="Integrations"
+  h1='Zoom Integration for Cold Email Meetings That Book Themselves'
+  lead='A booked meeting is only useful when both people can join it. With the SyncLead Zoom integration, when a prospect replies to a cold email, chooses a time, and confirms, SyncLead creates the Zoom meeting for that booking and puts the join details everywhere they belong: the calend'
+  breadcrumbs={breadcrumbs}
+  toc={toc}
+  relatedPages={relatedPages}
+  softwareDescription="SyncLead connects cold email outreach, AI reply intent, meeting booking and no-show recovery in one engine."
+  includeOffers={false}
+>
+<p>A booked meeting is only useful when both people can join it. With the SyncLead Zoom integration, when a prospect replies to a cold email, chooses a time, and confirms, SyncLead creates the Zoom meeting for that booking and puts the join details everywhere they belong: the calendar invite, the confirmation email, and every reminder. Nobody hunts through an old thread two minutes before the call.</p>
+<p>In many outbound stacks that handoff is manual. The host pastes a personal Zoom room into the invite, the same room is reused for every prospect, a reschedule leaves the old time in place, and a cancellation never reaches the calendar. SyncLead treats outreach, reply intent, booking, reminders, and recovery as one workflow, with Zoom as the conferencing layer inside it.</p>
+<p>For the wider picture, start with the <a href="/integrations/">integrations guide</a> and <a href="/cold-email-to-meeting-automation/">cold email to meeting automation</a>.</p>
+<figure><img src="/images/pages/integrations-overview.webp" alt="SyncLead connected tools showing Zoom alongside mailbox, calendar, and CRM connections" loading="lazy" /><figcaption>SyncLead connected tools showing Zoom alongside mailbox, calendar, and CRM connections</figcaption></figure>
+<p>*Caption: Connected tools in SyncLead, with Zoom beside mailbox, calendar, and CRM connections.*</p>
+<h2 id="integration-at-a-glance">Integration at a glance</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Capability</th><th scope="col">How it works</th></tr></thead><tbody><tr><th scope="row">Meeting creation</th><td>Generated automatically per confirmed booking</td></tr><tr><th scope="row">Join details</th><td>In the invite, confirmation, and reminders</td></tr><tr><th scope="row">Host account</th><td>Each host connects their own Zoom account</td></tr><tr><th scope="row">Authorization</th><td>OAuth through Zoom; no password stored</td></tr><tr><th scope="row">Reschedule</th><td>Zoom meeting moves; fresh details sent</td></tr><tr><th scope="row">Cancellation</th><td>Zoom meeting removed; both parties notified</td></tr><tr><th scope="row">Attendance</th><td>Join signals support no-show recovery</td></tr><tr><th scope="row">Conferencing choice</th><td>Zoom, Meet, or Teams per event type</td></tr><tr><th scope="row">Revocation</th><td>Disconnect in SyncLead or remove in Zoom</td></tr></tbody></table></div>
+<h2 id="what-the-zoom-integration-does">What the Zoom integration does</h2>
+<p>When a prospect confirms a slot on a SyncLead booking page, SyncLead asks Zoom to create a scheduled meeting for that host, at that time, with that duration. Zoom returns the join link, meeting ID, and passcode where applicable, and SyncLead writes them into the calendar event, confirmation, and reminders.</p>
+<p>Each booking gets its own meeting. A personal room reused for every prospect means overlapping conversations, guests arriving into someone else&#x27;s call, and no clean record of who joined. A dedicated meeting per booking keeps conversations separate and makes attendance and no-show handling meaningful.</p>
+<p>The connection is per host. An account executive connects the Zoom account they present from, an SDR connects theirs, and an agency operator connects the right host inside each client workspace. Prospects join a meeting hosted by the person they expect to meet.</p>
+<p>Zoom sits beside the rest of the stack: <a href="/integrations/google-workspace/">Google Workspace</a> and <a href="/integrations/microsoft-365/">Microsoft 365</a> for sending and replies, <a href="/integrations/google-calendar/">Google Calendar</a> for real availability, <a href="/integrations/hubspot/">HubSpot</a> for the reply and meeting record, and <a href="/integrations/microsoft-teams/">Microsoft Teams</a> for teams standardized on Microsoft.</p>
+<h2 id="choosing-zoom-meet-or-teams-per-event-type">Choosing Zoom, Meet, or Teams per event type</h2>
+<p>Conferencing is set per event type, because different meetings suit different tools. Discovery calls with external prospects might run on Zoom, internal handoffs on Microsoft Teams, and quick intros on Google Meet. An event type set to Zoom generates a Zoom meeting for every booking; other event types are unaffected. Changing the setting applies to new bookings, while confirmed meetings keep the join details in their invites. This control is part of <a href="/automated-meeting-booking/">automated meeting booking</a>: availability, questions, reminders, and conferencing are configured once, then every reply that becomes a meeting follows the same path.</p>
+<h2 id="what-syncs-and-in-which-direction">What syncs, and in which direction</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Data</th><th scope="col">Direction</th><th scope="col">When</th></tr></thead><tbody><tr><th scope="row">New meeting request</th><td>SyncLead to Zoom</td><td>On booking confirmation</td></tr><tr><th scope="row">Join link, ID, passcode</th><td>Zoom to SyncLead</td><td>Immediately after creation</td></tr><tr><th scope="row">Join details</th><td>SyncLead to host and prospect</td><td>Confirmation and reminders</td></tr><tr><th scope="row">Rescheduled time</th><td>SyncLead to Zoom</td><td>When either party moves it</td></tr><tr><th scope="row">Updated join details</th><td>Zoom to SyncLead to both parties</td><td>With reschedule confirmation</td></tr><tr><th scope="row">Cancellation</th><td>SyncLead to Zoom</td><td>On cancellation</td></tr><tr><th scope="row">Attendance signals</th><td>Zoom to SyncLead</td><td>Around start and end</td></tr><tr><th scope="row">No-show and recovery outcome</th><td>SyncLead record</td><td>When settled or rebooked</td></tr><tr><th scope="row">Host identity</th><td>Zoom to SyncLead</td><td>During connection</td></tr></tbody></table></div>
+<p>SyncLead knows a meeting was booked, so it tells Zoom to create, move, or remove the meeting. Zoom owns the meeting, so it returns the authoritative join details and later reports whether people joined. Nobody copies details between systems.</p>
+<p>Attendance matters because recovery depends on it. If the prospect joins, the meeting is marked held. If the start time passes with no prospect join, the booking can be marked as a no-show and recovery begins: a polite message with a simple path to choose a new time, instead of a dead calendar entry.</p>
+<h2 id="how-setup-works">How setup works</h2>
+<ol><li>Open Integrations in your SyncLead workspace and choose Zoom.</li><li>Choose the host whose bookings should use Zoom and start the connection.</li><li>Sign in on Zoom&#x27;s own authorization screens. SyncLead never asks for, sees, or stores your Zoom password; access runs through OAuth.</li><li>Review the permissions Zoom lists before approving, such as creating and managing scheduled meetings for the connected host. Approve only when the scope matches what you expect.</li><li>Return to SyncLead and confirm the connected account is the correct host. If it is wrong, disconnect and reconnect before taking live bookings.</li><li>Set the relevant event type&#x27;s conferencing option to Zoom, leaving other event types on Meet or Teams as needed.</li><li>Verify after connecting: book a sample meeting with an internal email address, confirm the Zoom meeting appears under the host account with working join details in the invite and confirmation, then reschedule and cancel the sample to check both updates.</li><li>Open the event type to live prospects once the sample booking, reschedule, and cancellation behave as expected.</li></ol>
+<p>Zoom&#x27;s own guidance covers both sides: the <a href="https://developers.zoom.us/docs/integrations/oauth/">Zoom developer documentation on OAuth 2.0</a> explains authorization and revocation for connected apps, and the <a href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0063688">Zoom support guide to scheduling a meeting</a> explains scheduled meetings and join details inside Zoom.</p>
+<p>*Caption: From prospect reply to confirmed booking, with the Zoom meeting created in the flow.*</p>
+<h2 id="the-reply-to-meeting-workflow-with-zoom">The reply-to-meeting workflow with Zoom</h2>
+<p>A prospect replies asking for detail and a time to talk. SyncLead classifies the intent, stops the remaining sequence steps, and sends the booking link with their details filled in. They pick a slot that respects the host&#x27;s real availability and answer the event type&#x27;s booking questions.</p>
+<p>At confirmation, the calendar event is created, the Zoom meeting is created under the host account, and the join details go into the invite and confirmation. Reminders repeat them, so the prospect can join from whichever message is in front of them.</p>
+<p>If plans change, the workflow bends instead of breaking. A reschedule moves the Zoom meeting and sends updated details. A cancellation removes it and tells both parties. A no-show triggers recovery with a fresh choice of times. Every outcome is recorded against the booking, as a <a href="/sales-engagement-platform/">sales engagement platform</a> should: not just creating the meeting, but carrying it to a result.</p>
+<p>Agencies run the same pattern per client, with each workspace connecting its own hosts and event types, so meetings are created under the right client&#x27;s host. That separation is how <a href="/cold-email-software-for-agencies/">cold email software for agencies</a> should behave when several brands share one operator.</p>
+<h2 id="honest-limits-what-does-not-sync">Honest limits: what does not sync</h2>
+<p>SyncLead manages Zoom meetings for bookings made through SyncLead. It does not import meetings scheduled elsewhere, and editing a meeting inside Zoom will not rewrite the booking, reminders, or calendar event, so make changes through the booking. Recordings, transcripts, and in-meeting chat stay in Zoom under your account settings; SyncLead records booking, attendance, and outcome, not call content. Zoom admin policies still govern hosting and security defaults. If a host disconnects Zoom, new Zoom bookings for that host cannot be created until a working account is reconnected. Attendance reflects join activity Zoom reports, so a phone join or different display name may need manual confirmation by the host.</p>
+<h2 id="disconnecting-and-revoking-access">Disconnecting and revoking access</h2>
+<p>Disconnect from either side. In SyncLead, open Integrations, choose Zoom, and disconnect the host; then point Zoom event types at another option or a newly connected account before further bookings. In Zoom, remove the app&#x27;s access in account settings to revoke the OAuth authorization, the stronger action when a host leaves the team. Disconnecting does not erase booking history, and future bookings keep their invite details unless cancelled or moved, so review upcoming bookings first. Reconnecting repeats the same flow, including the sample booking check.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3>Does SyncLead store my Zoom password?</h3>
+<p>No. Connection uses Zoom&#x27;s OAuth authorization. SyncLead receives authorized access to manage meetings for the connected host, never your password, and you can revoke access in Zoom at any time.</p>
+<h3>Is a new Zoom meeting created for every booking?</h3>
+<p>Yes. Each confirmed booking on a Zoom event type gets its own scheduled meeting under the host account, with join details in the invite, confirmation, and reminders.</p>
+<h3>What happens when a booking moves or is cancelled?</h3>
+<p>A reschedule moves the Zoom meeting and sends updated details. A cancellation removes the meeting and notifies both parties.</p>
+<h3>Can some event types use Zoom and others Meet or Teams?</h3>
+<p>Yes. Conferencing is chosen per event type, and changes affect new bookings, not confirmed meetings.</p>
+<h3>How does no-show recovery work?</h3>
+<p>Zoom join activity helps settle attendance. A missed meeting can be marked no-show, and recovery sends the prospect a simple path to pick a new time.</p>
+<h2 id="related-pages">Related pages</h2>
+<ul><li><a href="/integrations/">Integrations guide</a></li><li><a href="/integrations/hubspot/">HubSpot integration</a></li><li><a href="/integrations/google-workspace/">Google Workspace integration</a></li><li><a href="/integrations/microsoft-365/">Microsoft 365 integration</a></li><li><a href="/integrations/google-calendar/">Google Calendar integration</a></li><li><a href="/integrations/microsoft-teams/">Microsoft Teams integration</a></li><li><a href="/cold-email-to-meeting-automation/">Cold email to meeting automation</a></li><li><a href="/automated-meeting-booking/">Automated meeting booking</a></li><li><a href="/sales-engagement-platform/">Sales engagement platform</a></li><li><a href="/cold-email-software-for-agencies/">Cold email software for agencies</a></li></ul>
+<h2 id="seo-metadata">SEO metadata</h2>
+<ul><li>Title: Zoom Integration for Cold Email Meetings | SyncLead</li><li>Meta description: Connect Zoom to SyncLead so every booked cold email meeting gets an automatic Zoom link in the invite and reminders, with reschedule, cancellation, and no-show recovery handled.</li><li>Canonical: https://synclead.io/integrations/zoom/</li><li>Schema: WebPage, SoftwareApplication, BreadcrumbList, FAQPage</li></ul>
+</GuideLayout>
+<style>
+  .table-wrap { overflow-x: auto; margin: 22px 0 28px; }
+  .table-wrap table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .table-wrap th, .table-wrap td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; color: var(--ink-2); }
+  .table-wrap thead th { color: #fff; background: rgba(14,22,38,.9); }
+  figure { margin: 26px 0; }
+  figure img { width: 100%; border-radius: 14px; border: 1px solid var(--line); }
+  figcaption { margin-top: 8px; font-size: 12.5px; color: var(--ink-3); text-align: center; }
+  ol { margin: 0 0 22px; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; color: var(--ink-2); font-size: 15px; line-height: 1.68; }
+</style>
