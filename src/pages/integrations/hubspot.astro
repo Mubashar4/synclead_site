@@ -1,0 +1,95 @@
+---
+import GuideLayout from '@/layouts/GuideLayout.astro';
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Integrations', href: '/integrations/' },
+  { label: 'HubSpot Integration', href: '/integrations/hubspot/' },
+];
+const toc = [
+  { id: 'what-the-hubspot-integration-connects', label: 'What the HubSpot integration connects' },
+  { id: 'integration-at-a-glance', label: 'Integration at a glance' },
+  { id: 'how-setup-works', label: 'How setup works' },
+  { id: 'what-syncs-and-in-which-direction', label: 'What syncs, and in which direction' },
+  { id: 'the-reply-to-meeting-workflow-with-hubspot', label: 'The reply-to-meeting workflow with HubSpot' },
+  { id: 'working-alongside-your-other-connections', label: 'Working alongside your other connections' },
+  { id: 'honest-limits', label: 'Honest limits' },
+  { id: 'disconnecting-or-revoking-access', label: 'Disconnecting or revoking access' },
+  { id: 'frequently-asked-questions', label: 'Frequently asked questions' },
+  { id: 'related-pages', label: 'Related pages' }
+];
+const relatedPages = [
+  { href: '/cold-email-to-meeting-automation/', label: 'Cold Email to Meeting Automation', desc: 'The full reply-to-booked-meeting loop in one engine.', tag: 'Guide' },{ href: '/alternatives/', label: 'Alternatives Guide', desc: 'Compare SyncLead with the tools teams switch from.', tag: 'Alternatives' },{ href: '/integrations/', label: 'Integrations Guide', desc: 'Mailbox, calendar, CRM and meeting tools connected over OAuth.', tag: 'Integrations' }
+];
+---
+<GuideLayout
+  title='HubSpot Cold Email Integration | SyncLead'
+  description='Connect HubSpot to SyncLead so cold email replies, intent, and booked meetings sync to contact and company records automatically through secure OAuth.'
+  slug="/integrations/hubspot/"
+  eyebrow="Integrations"
+  h1='HubSpot Cold Email Integration'
+  lead='Cold email only creates value when a reply becomes a conversation, a conversation becomes a booked meeting, and the meeting lands in the system your revenue team already trusts. The SyncLead HubSpot integration connects that full path. SyncLead runs the outreach, reads the reply,'
+  breadcrumbs={breadcrumbs}
+  toc={toc}
+  relatedPages={relatedPages}
+  softwareDescription="SyncLead connects cold email outreach, AI reply intent, meeting booking and no-show recovery in one engine."
+  includeOffers={false}
+>
+<p>Cold email only creates value when a reply becomes a conversation, a conversation becomes a booked meeting, and the meeting lands in the system your revenue team already trusts. The SyncLead HubSpot integration connects that full path. SyncLead runs the outreach, reads the reply, understands the intent, offers the booking link, stops the sequence at the right moment, and keeps HubSpot informed at every step. Your reps open HubSpot and see the contact, the company, the reply context, and the meeting without copying details from one tool into another.</p>
+<p>Most outbound stacks break at the handoff: one tool sends, a separate inbox collects the answer, and someone updates the CRM by hand afterward. Records go stale, follow-ups fire after a prospect has answered, and meetings appear without the thread that created them. SyncLead closes those gaps by treating outreach, intent, booking, reminders, and recovery as one workflow, with HubSpot as the shared record.</p>
+<p>If you are evaluating how SyncLead fits beside the rest of your stack, start with the <a href="/integrations/">integrations guide</a> and the overview of <a href="/cold-email-to-meeting-automation/">cold email to meeting automation</a>. This page explains exactly what the HubSpot connection does, how setup works, what moves in each direction, and where the honest limits sit.</p>
+<figure><img src="/images/pages/integrations-overview.webp" alt="SyncLead connected tools showing HubSpot alongside mailbox and calendar connections" loading="lazy" /><figcaption>SyncLead connected tools showing HubSpot alongside mailbox and calendar connections</figcaption></figure>
+<p>*Caption: Connected tools in SyncLead, including HubSpot, mailbox, and calendar connections managed from one place.*</p>
+<h2 id="what-the-hubspot-integration-connects">What the HubSpot integration connects</h2>
+<p>The integration links your SyncLead workspace to your HubSpot portal through HubSpot&#x27;s official authorization flow. You sign in to HubSpot, choose the portal, review the permissions on screen, and approve access. SyncLead never asks for or stores your HubSpot password. Access runs through OAuth tokens that you can revoke from HubSpot at any time, and the connection stays scoped to the portal you selected during setup.</p>
+<p>Once connected, SyncLead works with the CRM objects your outbound motion already uses: contacts, companies, deals, and meeting activity. When a prospect replies to a SyncLead sequence, the reply context can be attached to the matching contact record. When a meeting is booked through a SyncLead booking page, the meeting appears against the contact and company so the rep preparing for the call sees the full story in one timeline. When a prospect asks to stop hearing from you, that signal travels back so your team does not keep emailing someone who has opted out.</p>
+<p>SDRs run sequences from SyncLead, account executives live in HubSpot, and managers report from HubSpot dashboards. Nobody chooses between a strong sending engine and a clean CRM, because both systems stay in agreement while campaigns run.</p>
+<h2 id="integration-at-a-glance">Integration at a glance</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Capability</th><th scope="col">How it works with HubSpot</th></tr></thead><tbody><tr><th scope="row">Authorization</th><td>OAuth sign-in to your chosen HubSpot portal, no password stored</td></tr><tr><th scope="row">Contact matching</th><td>Replies and meetings attach to the matching HubSpot contact by email address</td></tr><tr><th scope="row">Company context</th><td>Activity rolls up to the associated company record</td></tr><tr><th scope="row">Meeting sync</th><td>Booked, rescheduled, and cancelled meetings update the CRM timeline</td></tr><tr><th scope="row">Sequence state</th><td>Reply, booking, and opt-out signals stop further sequence steps</td></tr><tr><th scope="row">Deal visibility</th><td>Meeting outcomes sit beside deal records for pipeline reporting</td></tr><tr><th scope="row">Revocation</th><td>Disconnect from SyncLead or revoke access inside HubSpot at any time</td></tr></tbody></table></div>
+<h2 id="how-setup-works">How setup works</h2>
+<p>Setup takes a few minutes and needs a HubSpot user with permission to connect apps to the portal.</p>
+<ol><li>Open Integrations in your SyncLead workspace and choose HubSpot.</li><li>Sign in to HubSpot when prompted and select the portal you want to connect. If your login can access more than one portal, pick carefully, because activity will sync to the portal you choose.</li><li>Review the permission screen. HubSpot lists exactly what the connection can read and write before you approve.</li><li>Approve access and return to SyncLead. The HubSpot card shows a connected state.</li><li>Send a test sequence to an internal address, reply to it, and book a test meeting. Confirm the contact timeline in HubSpot shows the reply context and the meeting.</li><li>Roll the connection out to live campaigns once the test record looks right.</li></ol>
+<p>HubSpot&#x27;s own documentation explains how app connections and permissions work inside a portal. The <a href="https://knowledge.hubspot.com/integrations/connect-apps-to-hubspot">HubSpot guide to connecting apps</a> covers portal selection and permission review, and the <a href="https://developers.hubspot.com/docs/api/crm/contacts">HubSpot CRM API documentation</a> describes the contact objects the integration works with. Reading those two pages before setup helps your HubSpot admin approve the connection with confidence.</p>
+<h2 id="what-syncs-and-in-which-direction">What syncs, and in which direction</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Data</th><th scope="col">Direction</th><th scope="col">When it moves</th></tr></thead><tbody><tr><th scope="row">Reply and intent classification</th><td>SyncLead to HubSpot</td><td>As soon as a reply is classified in the unified inbox</td></tr><tr><th scope="row">Booked meeting with booking answers</th><td>SyncLead to HubSpot</td><td>At the moment a prospect confirms a slot</td></tr><tr><th scope="row">Reschedule and cancellation</th><td>SyncLead to HubSpot</td><td>Immediately, updating the existing meeting record</td></tr><tr><th scope="row">Opt-out and hard bounce signals</th><td>SyncLead to HubSpot</td><td>When the signal is recorded, so suppression stays aligned</td></tr><tr><th scope="row">No-show and recovery outcome</th><td>SyncLead to HubSpot</td><td>When attendance is marked or a rebooking lands</td></tr><tr><th scope="row">Contact and company context</th><td>HubSpot to SyncLead</td><td>Read during list building and campaign setup</td></tr><tr><th scope="row">Ownership and open-deal context</th><td>HubSpot to SyncLead</td><td>Checked before sending, to avoid collisions</td></tr></tbody></table></div>
+<p>SyncLead writes outbound outcomes into HubSpot. A reply received in the SyncLead inbox is matched to a contact, and the intent classification travels with it, so a rep can tell an interested answer from a referral or a polite decline without opening the thread. A booked meeting creates a meeting record with the event type, time, conferencing link, and the answers the prospect gave on the booking form. Reschedules and cancellations update that record instead of leaving a stale entry behind. Opt-outs and hard bounces are reflected so suppression stays consistent across both systems.</p>
+<p>HubSpot context flows back into SyncLead where it helps the next action. Existing contact and company information helps you avoid emailing people who are already customers, already in an open deal, or already owned by another rep. That context supports cleaner list building and fewer embarrassing collisions, such as cold emailing a champion who signed last quarter.</p>
+<p>The practical result is a CRM that reflects reality while outreach is still running, not after a weekly cleanup. Managers forecasting from HubSpot see meetings that outbound actually booked. Reps preparing for calls see why the prospect agreed to talk. Marketing sees which sequences produce pipeline instead of only opens and clicks.</p>
+<h2 id="the-reply-to-meeting-workflow-with-hubspot">The reply-to-meeting workflow with HubSpot</h2>
+<p>Consider a typical sequence. A prospect at a target account receives a short, relevant email from a connected mailbox. She replies asking for more detail and a time to talk. SyncLead classifies the intent, stops the remaining sequence steps immediately, and drops the booking link into the conversation with her details already filled in. She picks a slot that respects the host&#x27;s real calendar availability. The confirmation carries the conferencing link, reminders go out ahead of the call, and if she misses the meeting, the recovery flow offers a simple path to rebook.</p>
+<p>Through all of that, HubSpot keeps score. The contact record shows the reply and its intent. The meeting sits on the timeline with the booking answers attached. If the meeting is cancelled, the record updates and the recovery activity remains visible. If the call happens and a deal opens, the deal history traces back to the exact sequence that started the conversation. Attribution stops being an argument because the chain of events is written down.</p>
+<p>This is the core difference between a sending tool with a CRM export and an engine built around the booked meeting. The <a href="/automated-meeting-booking/">automated meeting booking</a> workflow and the wider <a href="/sales-engagement-platform/">sales engagement platform</a> exist to protect that handoff, and HubSpot receives the result at each stage.</p>
+<p>*Caption: The SyncLead loop from first email to booked meeting, with intent detection and automatic sequence stop.*</p>
+<h2 id="working-alongside-your-other-connections">Working alongside your other connections</h2>
+<p>HubSpot rarely sits alone in the stack. Teams usually pair it with a mailbox connection such as <a href="/integrations/google-workspace/">Google Workspace</a> or <a href="/integrations/microsoft-365/">Microsoft 365</a>, a calendar connection such as <a href="/integrations/google-calendar/">Google Calendar</a>, and a conferencing option such as <a href="/integrations/microsoft-teams/">Microsoft Teams</a> or <a href="/integrations/zoom/">Zoom</a>. SyncLead keeps those connections in one workspace so mailbox health, calendar availability, meeting links, and CRM updates stay consistent.</p>
+<p>Deliverability still matters underneath everything. A CRM record is worthless if the email never reaches the inbox, which is why <a href="/email-deliverability-monitoring/">email deliverability monitoring</a> watches authentication, mailbox health, and bounce signals while campaigns run. Agencies running outbound for clients can apply the same pattern per client workspace, as described in <a href="/cold-email-software-for-agencies/">cold email software for agencies</a>, with each client&#x27;s HubSpot portal connected separately.</p>
+<h2 id="honest-limits">Honest limits</h2>
+<p>A few boundaries are worth stating plainly. The integration syncs the objects described on this page; it does not redesign your HubSpot pipelines, properties, or workflows, and custom objects need a conversation about mapping before you rely on them. Contact matching depends on email addresses, so a prospect who replies from a different address than the one you emailed may create a second record that your team merges in HubSpot. Historical activity from before the connection date is not backfilled automatically. Finally, HubSpot permissions still govern what the connected user can do, so a restricted HubSpot seat can limit what syncs until an admin approves broader access.</p>
+<p>None of those limits change the main point. Outbound activity, reply intent, and booked meetings land in HubSpot as they happen, and your team stops maintaining the CRM by hand.</p>
+<h2 id="disconnecting-or-revoking-access">Disconnecting or revoking access</h2>
+<p>You stay in control of the connection at all times. Disconnect HubSpot from the Integrations screen in SyncLead and syncing stops immediately; records already written to HubSpot remain in your portal, because they are your CRM data. You can also revoke access from inside HubSpot, under the connected apps settings for your portal, which invalidates the authorization token even if the SyncLead workspace still shows the card. Reconnecting later repeats the same OAuth approval, and you can choose a different portal at that point if your team structure has changed. Disconnecting never deletes campaigns, replies, or meetings inside SyncLead; it only stops the flow of updates between the two systems.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3>Does SyncLead store my HubSpot password?</h3>
+<p>No. Connection happens through HubSpot&#x27;s OAuth authorization. You approve access on HubSpot&#x27;s own screens, and you can revoke that access from HubSpot whenever you choose.</p>
+<h3>Which HubSpot portal does activity sync to?</h3>
+<p>The portal you select during setup. If your login reaches several portals, SyncLead syncs to the one you approved, so choose the production portal for live campaigns and a test portal for trials.</p>
+<h3>What happens in HubSpot when a prospect replies?</h3>
+<p>The reply is matched to the contact record with its intent classification, and the sequence stops so no further automated steps go out. The rep sees the context on the timeline before responding.</p>
+<h3>Do booked meetings appear in HubSpot automatically?</h3>
+<p>Yes. Bookings, reschedules, and cancellations from SyncLead booking pages update the contact and company timeline with the meeting details and booking answers.</p>
+<h3>Can agencies connect a separate HubSpot portal per client?</h3>
+<p>Yes. Each client workspace connects to that client&#x27;s portal, keeping data separated while the agency runs outbound from one place.</p>
+<h2 id="related-pages">Related pages</h2>
+<ul><li><a href="/integrations/">Integrations guide</a></li><li><a href="/cold-email-to-meeting-automation/">Cold email to meeting automation</a></li><li><a href="/automated-meeting-booking/">Automated meeting booking</a></li><li><a href="/integrations/google-workspace/">Google Workspace integration</a></li><li><a href="/integrations/microsoft-365/">Microsoft 365 integration</a></li><li><a href="/integrations/zoom/">Zoom integration</a></li></ul>
+<h2 id="seo-metadata">SEO metadata</h2>
+<ul><li>Title: HubSpot Cold Email Integration | SyncLead</li><li>Meta description: Connect HubSpot to SyncLead so cold email replies, intent, and booked meetings sync to contact and company records automatically through secure OAuth.</li><li>Canonical: https://synclead.io/integrations/hubspot/</li><li>Schema: WebPage, SoftwareApplication, BreadcrumbList, FAQPage</li></ul>
+</GuideLayout>
+<style>
+  .table-wrap { overflow-x: auto; margin: 22px 0 28px; }
+  .table-wrap table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .table-wrap th, .table-wrap td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; color: var(--ink-2); }
+  .table-wrap thead th { color: #fff; background: rgba(14,22,38,.9); }
+  figure { margin: 26px 0; }
+  figure img { width: 100%; border-radius: 14px; border: 1px solid var(--line); }
+  figcaption { margin-top: 8px; font-size: 12.5px; color: var(--ink-3); text-align: center; }
+  ol { margin: 0 0 22px; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; color: var(--ink-2); font-size: 15px; line-height: 1.68; }
+</style>

@@ -1,0 +1,95 @@
+---
+import GuideLayout from '@/layouts/GuideLayout.astro';
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Integrations', href: '/integrations/' },
+  { label: 'Microsoft Teams Integration', href: '/integrations/microsoft-teams/' },
+];
+const toc = [
+  { id: 'integration-at-a-glance', label: 'Integration at a glance' },
+  { id: 'what-the-microsoft-teams-integration-does', label: 'What the Microsoft Teams integration does' },
+  { id: 'teams-links-on-outlook-calendar-invites', label: 'Teams links on Outlook calendar invites' },
+  { id: 'reminders-that-carry-the-join-link', label: 'Reminders that carry the join link' },
+  { id: 'no-show-recovery-without-the-awkward-chase', label: 'No-show recovery without the awkward chase' },
+  { id: 'mixed-google-and-microsoft-teams', label: 'Mixed Google and Microsoft teams' },
+  { id: 'what-syncs-and-in-which-direction', label: 'What syncs, and in which direction' },
+  { id: 'how-setup-works', label: 'How setup works' },
+  { id: 'the-reply-to-meeting-workflow-with-microsoft-teams', label: 'The reply-to-meeting workflow with Microsoft Teams' },
+  { id: 'honest-limits-what-does-not-sync', label: 'Honest limits: what does not sync' }
+];
+const relatedPages = [
+  { href: '/cold-email-to-meeting-automation/', label: 'Cold Email to Meeting Automation', desc: 'The full reply-to-booked-meeting loop in one engine.', tag: 'Guide' },{ href: '/alternatives/', label: 'Alternatives Guide', desc: 'Compare SyncLead with the tools teams switch from.', tag: 'Alternatives' },{ href: '/integrations/', label: 'Integrations Guide', desc: 'Mailbox, calendar, CRM and meeting tools connected over OAuth.', tag: 'Integrations' }
+];
+---
+<GuideLayout
+  title='Microsoft Teams Meeting Integration | SyncLead'
+  description='Generate a Microsoft Teams join link for every SyncLead booking, with Outlook calendar invites, reminders, rescheduling, and no-show recovery built in.'
+  slug="/integrations/microsoft-teams/"
+  eyebrow="Integrations"
+  h1='Microsoft Teams Integration That Puts a Join Link on Every Booked Meeting'
+  lead="A booked meeting only counts when both sides can join it without friction. The SyncLead Microsoft Teams integration generates a Teams meeting link for every meeting booked through SyncLead, places the event on the host's Outlook calendar with the join details inside, sends remind"
+  breadcrumbs={breadcrumbs}
+  toc={toc}
+  relatedPages={relatedPages}
+  softwareDescription="SyncLead connects cold email outreach, AI reply intent, meeting booking and no-show recovery in one engine."
+  includeOffers={false}
+>
+<p>A booked meeting only counts when both sides can join it without friction. The SyncLead Microsoft Teams integration generates a Teams meeting link for every meeting booked through SyncLead, places the event on the host&#x27;s Outlook calendar with the join details inside, sends reminders that carry the same link, and runs a recovery flow when a prospect does not show. The prospect never has to ask where the call is happening, and the host never has to create a meeting by hand after the booking lands.</p>
+<p>SyncLead removes those steps by generating the Teams link as part of the booking itself. Start with the <a href="/integrations/">integrations guide</a>, and read <a href="/cold-email-to-meeting-automation/">cold email to meeting automation</a> and <a href="/automated-meeting-booking/">automated meeting booking</a> for the workflow the link serves.</p>
+<p>*Caption: The SyncLead booking flow, from an interested reply to a confirmed meeting with join details included.*</p>
+<h2 id="integration-at-a-glance">Integration at a glance</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Capability</th><th scope="col">How it works with Microsoft Teams</th></tr></thead><tbody><tr><th scope="row">Authorization</th><td>OAuth sign-in through Microsoft, with no account password stored</td></tr><tr><th scope="row">Meeting links</th><td>A unique Teams join link is generated for each booked meeting</td></tr><tr><th scope="row">Calendar invites</th><td>The Outlook calendar event carries the Teams join details</td></tr><tr><th scope="row">Availability</th><td>Host busy time is respected before any slot is shown</td></tr><tr><th scope="row">Reminders</th><td>Reminder messages repeat the join link ahead of the start time</td></tr><tr><th scope="row">Reschedule and cancel</th><td>Event and link details update together when plans change</td></tr><tr><th scope="row">No-show recovery</th><td>A missed meeting triggers a rebooking path with a fresh link</td></tr><tr><th scope="row">Mixed stacks</th><td>Teams hosts and Google hosts run side by side in one workspace</td></tr><tr><th scope="row">Revocation</th><td>Disconnect in SyncLead or revoke consent in Microsoft at any time</td></tr></tbody></table></div>
+<h2 id="what-the-microsoft-teams-integration-does">What the Microsoft Teams integration does</h2>
+<p>The integration connects the Microsoft account of each meeting host so SyncLead can create Teams meetings on that host&#x27;s behalf when a prospect books. The host signs in through Microsoft, reviews the consent screen, and approves access. SyncLead never asks for or stores the host&#x27;s password. Access runs on OAuth tokens issued by Microsoft, scoped to the account that granted consent, and revocable by the host or a Microsoft 365 administrator.</p>
+<p>When a prospect confirms a slot, SyncLead creates the calendar event, generates the Teams link for that event, and includes the join details in the confirmation. The host sees the meeting on the Outlook calendar with the same join button they would expect from a meeting they created themselves. The prospect joins from the invite, the confirmation, or any reminder, with no account required to join from a browser. Teams that send from Outlook pair this with the <a href="/integrations/microsoft-365/">Microsoft 365 integration</a>, so sending, reply capture, availability, and Teams links draw on the same tenant.</p>
+<h2 id="teams-links-on-outlook-calendar-invites">Teams links on Outlook calendar invites</h2>
+<p>The calendar invite is the artifact both sides open at the start time. The Outlook event SyncLead creates contains the Teams join link, the meeting title from the event type, the prospect&#x27;s details, and the answers given on the booking form. The host joins in one click; the prospect joins from the same link through Teams, Outlook, or a browser.</p>
+<p>A reschedule updates the event and sends revised details; a cancellation removes it and frees the slot. Microsoft documents how calendar events carry online meeting details in its <a href="https://learn.microsoft.com/en-us/graph/outlook-calendar-online-meetings">guide to creating online meetings in an Outlook calendar</a>, the calendar-backed approach that keeps invite, link, and availability in agreement.</p>
+<h2 id="reminders-that-carry-the-join-link">Reminders that carry the join link</h2>
+<p>A confirmation sent days ahead is easy to lose. SyncLead sends reminders ahead of the meeting, and each one repeats the start time in the prospect&#x27;s time zone, the host&#x27;s name, and the Teams join link, so nobody searches an inbox for the original invite as the call begins. Reminder timing follows the event type, reminders stop when a meeting is cancelled, and they follow the new time when a meeting is rescheduled.</p>
+<h2 id="no-show-recovery-without-the-awkward-chase">No-show recovery without the awkward chase</h2>
+<p>Even with reminders, some prospects miss the call. When a meeting is marked as a no-show, SyncLead sends a courteous rebooking message with a fresh booking link. The prospect picks a new slot against the host&#x27;s current availability, a new Teams link is generated for the new event, and the conversation continues without the host writing a chase email from scratch.</p>
+<p>Recovery works because it is fast and blameless: the message goes out while intent is still warm, gives concrete times instead of an open-ended question, and makes rebooking a two-click action. No-show outcomes are recorded against the meeting, keeping reporting honest about attended calls rather than only booked ones, and with <a href="/integrations/hubspot/">HubSpot</a> connected, the booking, attendance, and recovery outcome appear on the CRM record too.</p>
+<figure><img src="/images/pages/unified-inbox-intent.webp" alt="SyncLead unified inbox showing reply intent and meeting recovery context" loading="lazy" /><figcaption>SyncLead unified inbox showing reply intent and meeting recovery context</figcaption></figure>
+<p>*Caption: The SyncLead unified inbox, where replies and meeting outcomes stay attached to the same conversation.*</p>
+<h2 id="mixed-google-and-microsoft-teams">Mixed Google and Microsoft teams</h2>
+<p>Real organizations rarely run one stack cleanly. One team hosts on Teams with Outlook calendars, another on <a href="/integrations/zoom/">Zoom</a> with <a href="/integrations/google-calendar/">Google Calendar</a>, and a third sends from <a href="/integrations/google-workspace/">Google Workspace</a> mailboxes. SyncLead supports that mix in one workspace: each host connects their own calendar and conferencing provider, each event type declares where its meetings happen, and the booking page generates the right link for the host who owns the meeting. Routing by territory, round robin, or event type carries the conferencing choice with it, while the prospect experience stays identical: pick a time, get a confirmation with a join link. Agencies can hold the same separation per client workspace, as described in <a href="/cold-email-software-for-agencies/">cold email software for agencies</a>.</p>
+<h2 id="what-syncs-and-in-which-direction">What syncs, and in which direction</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Data</th><th scope="col">Direction</th><th scope="col">When it moves</th></tr></thead><tbody><tr><th scope="row">Host availability and busy time</th><td>Microsoft 365 to SyncLead</td><td>Continuously, so shown slots stay accurate</td></tr><tr><th scope="row">Booked meeting event</th><td>SyncLead to Microsoft 365</td><td>When a prospect confirms a slot</td></tr><tr><th scope="row">Teams join link</th><td>Microsoft Teams to SyncLead</td><td>Generated at booking and attached to the event</td></tr><tr><th scope="row">Confirmation and reminders with join link</th><td>SyncLead to prospect and host</td><td>At booking and ahead of the start time</td></tr><tr><th scope="row">Reschedule updates</th><td>SyncLead to Microsoft 365</td><td>Immediately, revising the event and details</td></tr><tr><th scope="row">Cancellation</th><td>SyncLead to Microsoft 365</td><td>Immediately, removing the event and freeing the slot</td></tr><tr><th scope="row">No-show outcome and rebooking link</th><td>SyncLead to prospect</td><td>When attendance is marked as a no-show</td></tr><tr><th scope="row">Attendance outcome</th><td>SyncLead internal, shared to connected CRM</td><td>After the meeting time passes</td></tr></tbody></table></div>
+<h2 id="how-setup-works">How setup works</h2>
+<p>Setup is per host and takes a few minutes. Some tenants require administrator consent for third-party app access, so involve your Microsoft 365 administrator early if yours restricts user consent.</p>
+<ol><li>Open Integrations in your SyncLead workspace and choose Microsoft Teams.</li><li>Sign in with the Microsoft account of the host who will own the meetings. Sign-in happens on Microsoft&#x27;s own pages, and SyncLead never sees or stores the password.</li><li>Review the permissions on the Microsoft consent screen, which lists the calendar and online meeting access being granted. If your tenant requires it, request administrator consent from this screen.</li><li>Approve consent and return to SyncLead. The host shows as connected for Teams meetings.</li><li>Open the event type that should meet on Teams and select Microsoft Teams as the conferencing provider for that host.</li><li>Set reminder timing for the event type and confirm the no-show recovery message wording.</li><li>Run a test after connecting: book a test meeting from your own booking page, confirm the Outlook calendar event appears with a working Teams join link, join from the link, then reschedule once to confirm updated details arrive.</li><li>Roll the event type out to live campaigns once the test invite, link, and reminders look right.</li></ol>
+<p>Microsoft documents the online meeting API behind link generation in its <a href="https://learn.microsoft.com/en-us/graph/api/application-post-onlinemeetings">Microsoft Graph reference for creating online meetings</a>, a useful page to share with your administrator before the consent conversation.</p>
+<h2 id="the-reply-to-meeting-workflow-with-microsoft-teams">The reply-to-meeting workflow with Microsoft Teams</h2>
+<p>A prospect replies to a sequence with interest. SyncLead classifies the intent, stops the remaining steps, and gives a booking link. The prospect picks a slot that respects the host&#x27;s Outlook calendar busy time. SyncLead creates the event, generates the Teams link, and sends a confirmation carrying the join details and booking answers. Reminders repeat the link ahead of the call, and both sides join from the invite at the start time, in the tool the host&#x27;s organization already standardizes on.</p>
+<p>Reschedules update the event, and a missed call triggers recovery with a fresh link. That is the promise of <a href="/automated-meeting-booking/">automated meeting booking</a>: the link is part of the booking, not a follow-up task.</p>
+<h2 id="honest-limits-what-does-not-sync">Honest limits: what does not sync</h2>
+<p>The integration generates Teams links for meetings booked through SyncLead; it does not add links to events already on the host&#x27;s calendar from other sources. It works with Microsoft 365 work or school accounts that include Teams; personal Microsoft accounts are outside the connection. Meeting policies set by your Teams administrator, such as lobby behavior, recording permission, and external guest access, apply exactly as configured in your tenant. Chat messages, files, and recordings stay in Microsoft Teams; SyncLead records the booking and attendance outcome, not meeting content. If a host disconnects or consent is revoked, new bookings for that host cannot generate Teams links until the connection is restored.</p>
+<h2 id="disconnecting-and-revoking-access">Disconnecting and revoking access</h2>
+<p>Disconnect a host in SyncLead at any time to stop new Teams links for that host&#x27;s event types. Meetings already booked keep their calendar events and join links, so disconnecting never strands a prospect holding an invitation. Your administrator can also withdraw consent in the Microsoft Entra admin center, invalidating the tokens Microsoft issued. Disconnecting deletes no calendar events, removes no Teams meetings already created, and erases no booking history; reconnecting repeats the same OAuth consent flow, with no password ever stored.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3>Does SyncLead store my Microsoft password?</h3>
+<p>No. Connection happens through Microsoft OAuth sign-in and consent. SyncLead holds tokens issued by Microsoft, and you or your administrator can revoke them at any time.</p>
+<h3>Does the prospect need a Teams account to join?</h3>
+<p>No. The join link in the invite and reminders opens the meeting in Teams or in a browser, subject to your tenant&#x27;s guest access policies. The prospect simply clicks and joins.</p>
+<h3>What happens when a prospect reschedules?</h3>
+<p>SyncLead updates the Outlook calendar event, sends revised details with the join link, and moves the reminders to the new time. The old slot opens for other bookings.</p>
+<h3>Can some hosts use Teams while others use a different provider?</h3>
+<p>Yes. Conferencing follows the host and event type, so Teams, Zoom, and Google-based hosts can run in the same workspace while prospects see one consistent booking experience.</p>
+<h3>What happens after a no-show?</h3>
+<p>SyncLead sends a rebooking message with fresh times against the host&#x27;s current availability. When the prospect rebooks, a new event and a new Teams link are generated automatically.</p>
+<h2 id="related-pages">Related pages</h2>
+<ul><li><a href="/integrations/">Integrations guide</a></li><li><a href="/integrations/microsoft-365/">Microsoft 365 integration</a></li><li><a href="/integrations/google-workspace/">Google Workspace integration</a></li><li><a href="/integrations/google-calendar/">Google Calendar integration</a></li><li><a href="/integrations/hubspot/">HubSpot integration</a></li><li><a href="/integrations/zoom/">Zoom integration</a></li><li><a href="/cold-email-to-meeting-automation/">Cold email to meeting automation</a></li><li><a href="/automated-meeting-booking/">Automated meeting booking</a></li><li><a href="/email-deliverability-monitoring/">Email deliverability monitoring</a></li><li><a href="/sales-engagement-platform/">Sales engagement platform</a></li><li><a href="/cold-email-software-for-agencies/">Cold email software for agencies</a></li></ul>
+<h2 id="seo-metadata">SEO metadata</h2>
+<ul><li>Title: Microsoft Teams Meeting Integration | SyncLead</li><li>Meta description: Generate a Microsoft Teams join link for every SyncLead booking, with Outlook calendar invites, reminders, rescheduling, and no-show recovery built in.</li><li>Canonical: https://synclead.io/integrations/microsoft-teams/</li><li>Schema: WebPage, SoftwareApplication, BreadcrumbList, FAQPage</li></ul>
+</GuideLayout>
+<style>
+  .table-wrap { overflow-x: auto; margin: 22px 0 28px; }
+  .table-wrap table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .table-wrap th, .table-wrap td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; color: var(--ink-2); }
+  .table-wrap thead th { color: #fff; background: rgba(14,22,38,.9); }
+  figure { margin: 26px 0; }
+  figure img { width: 100%; border-radius: 14px; border: 1px solid var(--line); }
+  figcaption { margin-top: 8px; font-size: 12.5px; color: var(--ink-3); text-align: center; }
+  ol { margin: 0 0 22px; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; color: var(--ink-2); font-size: 15px; line-height: 1.68; }
+</style>
